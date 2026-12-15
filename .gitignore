@@ -26,3 +26,10 @@
 !/.agents/
 !/.agents/skills/
 !/.agents/skills/campaign-comic
+!/Campaign/Direction.md
+!/Campaign/style.json
+!/Campaign/hat_sheet.py
+!/Campaign/rules/
+!/Campaign/rules/*.py
+!/Campaign/tests/
+!/Campaign/tests/test_*.py

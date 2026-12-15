@@ -61,6 +61,23 @@ The [Studio submodule](https://github.com/calebn/comic-workflow) records the cod
 
 To update an existing production checkout, save the current workspace first. Pull the campaign's changes and rerun `./comic setup`. If the doctor reports a mismatch, keep the edited workspace and compare it with a fresh checkout. Never use a forced clean in Studio. It contains ignored working files. Use an independent backup for raw sessions, private inputs outside the three asset directories, and any unfinished local changes.
 
+### Verify the campaign
+
+[Direction](Campaign/Direction.md) records the approved visuals, prop checks, scene examples and delivery conventions. [Style](Campaign/style.json) sets credits, lettering, palette and the existing reader route. [Production settings](Campaign/production.json) identify the cast model, example and archived editions. Keep new editions outside the archive list.
+
+The [campaign rules](Campaign/rules/) run inside the pinned workflow. Use `costume.py` for ownership and carried states, `staging.py` for pose checks and render evidence, `details.py` for rigid projections and `review.py` for the artist's observations. The [hat reference generator](Campaign/hat_sheet.py) runs from Studio. Treat these files as executable code. Inspect changes before running a checkout from another source.
+
+After setup, run the checks from the campaign root.
+
+```sh
+./comic doctor
+(
+    cd Studio
+    .lettering/bin/python -B -m unittest discover -s tools
+    PYTHONPATH=tools .lettering/bin/python -B -m unittest discover -s ../Campaign/tests
+)
+```
+
 ### Preview and delivery
 
 For a requested private preview, install both browsers with `Studio/.lettering/bin/python -m playwright install chromium webkit`. Run `./comic preview check` locally. A hosted preview also needs the separate preview Keychain item. Preview expiration applies only to the temporary Space. The production Space is versioned. Keep preview receipts local and publish finished pages only after approval.

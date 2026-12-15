@@ -1,6 +1,6 @@
 # The Mists Remember campaign bible
 
-This is a portable guide to the party and the visual language of the comic. [Identity.json](Identity.json) contains the detailed character traits and reference filenames. The referenced artwork lives in the private Studio workspace. Use the matching angle when checking a detail and allow for occlusion.
+Read the [series direction](Direction.md) for model studies, scene-specific decisions and proof checks. This is a portable guide to the party and the visual language of the comic. [Identity.json](Identity.json) contains the detailed character traits and reference filenames. The referenced artwork lives in the private Studio workspace. Use the matching angle when checking a detail and allow for occlusion.
 
 ## The company
 

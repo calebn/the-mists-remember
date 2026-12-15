@@ -1,0 +1,72 @@
+# The Mists Remember campaign direction
+
+Read this with the [shared comic skill](../Studio/Skills/campaign-comic/SKILL.md) in the hydrated Studio. Run production commands from `Studio/`. See the [Studio setup](../Studio/README.md) and the [issue guide](../Issue%20guide.md).
+
+## Story and evidence
+
+Use concrete third-person past tense for captions. Leave room for the party's humor and for action to carry a beat without narration. Apply the seven caption questions in the issue guide.
+
+For a recurring object, check the [starting assignments](../Studio/Art/Models/Visible%20props.md) before looking at its last illustration. Track the owner, current holder, and visible transfer. Keep table jokes, reported opinions, and explicitly stated thoughts distinct. Put speculation in its speaker's voice. Limit clues and locations to what the players knew at this point. Crop closer when the source leaves the surroundings uncertain.
+
+## Character and costume references
+
+Start with the [identity registry](Identity.json) and the [character cards](../Studio/Art/Characters/Identity.html). Use the [pinned party model](../Studio/Art/Models/Party.blend), [posing guide](../Studio/Art/Models/Posing%20guide.md), [costume sheet](../Studio/Art/Models/Rigid/Costumes.png), and [mounting rules](../Studio/Art/Models/Rigid/README.md). Check the projected layer and the finished ink for the registered rigid features. Stage any cropped or reflected character in the shot before painting.
+
+- **Ru.** Turn the head bone so both horns follow their mounts. Trace two swept horns from root to tip. At the window in 9.6 the far tip clears the braid. Hair, gold bands, and highlights must read clearly at proof size without suggesting another tip. Use one patterned scarf. In the [earring study](../Studio/Art/Characters/Ru%20earrings.png), each exposed ear has two gold coins at the lobe and a small red drop toward the tip. Track the pair behind the jaw in an upward view. Hair can hide them. Keep braid ornaments and scarf fringe distinct. The rig's hoop marks ear position. In 4.1 her reaching right hand shows its back with the thumb above. Recheck the hand when the view changes. In the earlier 9.6 art, inspect the arm at the curtain and the hook behind her head at full resolution.
+- **Aethelgard.** Keep one quiver. In the approved rear view, the bow sits outside the quiver on screen left. Compare front, profile, and rear views. At phone size, check the cloak overlap, especially in 12.4. The old stair shot 08-04-v02 has the accessories on the opposite shoulder. Use it for actor placement. Track the hood and ragged banner separately. The ragged banner is part of her design.
+- **Krustus.** His starting wardrobe has patches and torn hems. The worn Hat of Vermin has one barred feather, berries, a tooth, and a tree charm on his right. Keep the stone crest separate. Use the [eight-angle reference](../Studio/Art/Models/Hat%20of%20Vermin/Reference.png). To rebuild the sheet from its renders with the lettering environment active, run `python3 ../Campaign/hat_sheet.py` from Studio. The [sheet layout script](hat_sheet.py) lives with the campaign.
+- **Wulfric.** Keep his broad black hat plain. The starting keepsake is the Wolf's Tooth. Preserve the printed medallion and light for historical review. Consult the keepsake register for the distinction between the printed scene and the checked starting assignments. In 3.9 trace the door hand to its sleeve and account for his other hand in his pocket.
+- **Regnor.** The starting keepsake is the Sunrise Medallion. Check it separately from the hand-and-eye emblem on the shield. Follow the shield review below.
+- **Garrik and VI.** Garrik's strap cog sits on his right, and the book opens toward him to read. VI has five legs. Keep five separate contact points when the silhouette announces the leg count, and include VI in the 3D cast when visible.
+
+Other travelers start with intact clothing. Distinguish temporary water or dirt from damage, and track actual damage through repair. A cloak edge, banner, and scarf fringe belong to separate pieces.
+
+For the [character continuity check](../Studio/Skills/campaign-comic/references/character-state.md), use `Ru.scarf` with `worn` or `off`, `Regnor.shield` with `carried`, `raised`, `stowed` or `set-aside`, and `Krustus.hat` with `Head`, `Hand.R`, `Hand.L` or `off`. The series rules compare those fields with the rig when declared.
+
+## Regnor's shield review
+
+Read the shot state before painting. Include the matching view of the shield in the art request. For a rear view of the stowed shield preserve its blue face and palm emblem outside the cloak. For a rear view of the carried shield show only the visible plain back or rim by his left forearm. Keep its angle tied to the pose.
+
+On the independent staging pass compare the projected guide and the actual ink. When the frame includes `shield`, record `shield.state` from that frame, `shield.visibility` as `visible`, `hidden` or `mismatch`, and specific `shield.evidence` in `staging.json`. Name the crop edge, body or fabric hiding it. A clear stretch of bare cloak where the guide shows a stowed shield is a mismatch. Add `"prop": "shield"` to that finding with a localized repair and retest. If the painted view conflicts with the camera, settle the shot first.
+
+Use the [portrait and costume study](../Studio/Art/Models/Regnor/README.md). For a visible shield, record `shield.surface` and describe the ink in `shield.observations`. Choose the matching view.
+
+- `front` requires `profile` for the broad shallow arch, `rim` for aged brass and rivets, `field` for scuffed navy, `emblem` for the upright gold gauntlet with one eye and a cuff, `starburst` for the gold rays behind the hand and `handedness` for the thumb, four fingers and pinkie or the reason the angle hides them. For a frontal view, the thumb is low and splayed on viewer left, four fingers stand upright, the shorter pinkie is on viewer right, and the eye is centered. Do not mirror the emblem. Allow occlusion and projection. Keep rays off the clasp and prayer token.
+- `reverse` requires `back`. Keep the back plain brown with the same curved crown.
+- `edge` requires `occlusion`. Identify the sliver and what hides each face.
+
+For every visible stowed shield record `shield.stowed_contact` with separate observations for `edge`, `shadow` and `folds`. Look for a raised side edge casting a narrow shadow on the cloak. Cloth must continue behind the rim. If the panel reads as embroidery or an inset, lift the silhouette clear, restore the shadow and retest the lower point at phone size. Report missing elements as a shield mismatch. If the crop hides a detail, describe why.
+
+Register the projection to Regnor using the shoulder line and belt for a rear view or the forearm and elbow for a carried view. Apply a single uniform scale to the complete model view. Fit the overlay to Regnor’s landmarks. Compare the same two rim landmarks at the same zoom, allowing for foreground occlusion. For a visible measurable span supply `shield.scale` with `landmarks`, `guide_px` and `ink_px`. If the drawing differs by more than 10% in either direction, mark a mismatch and specify the target span and the anchor to preserve. This tolerance is an editorial check. For a fragment with no reliable span, supply `scale.partial` naming what hides the rest and where the rim contacts the visible arm or cloak. A wholly hidden shield still needs a named cause. A change in apparent size due to camera depth or rotation is already included in the guide.
+
+## Rehearsals and callbacks
+
+### The gate and the rat
+
+Keep the same two-shot. Aethelgard stays left and concentrates on the lock. Krustus stays right and treats the rat as a serious solution. He remains bareheaded. His right hand supports the inverted hat with the brim above its solid crown. His left hand lifts and releases the rat. Its tail grazes her curls. Keep the small drop of her head in view through the release.
+
+The handoff tracks the rat against the previous panel while both actor marks stay fixed. Check the grip, release, and trajectory on the board. Use the [brief](../Studio/Examples/Gate/Scenes/gate-rat/plan.json), [board](../Studio/Examples/Gate/Scenes/gate-rat/board.jpg), and [reviewed takes](../Studio/Examples/Gate/Scenes/gate-rat/review.json).
+
+### The compliment at the door
+
+Keep Aethelgard's cautious landing and Wulfric's gloved hand moving the door in one frame. Wulfric looks back at her while his weight is already moving through the doorway. Let his compliment land over that casual action. Hide the balloon and check whether their actions still carry the joke.
+
+### The hayloft
+
+Establish the paired doors and braces before Krustus enters. Leave the doors open through his apology. Use the lightning silhouette as the reference for the flash. The storm becomes visible through the existing opening. Keep the lantern at its post through the flash. Preserve Garrik's wall, the lantern, and the wet corner in the reverse. Play established the door. The paired leaves and landing are illustrative decisions.
+
+Use the [set](../Studio/Art/Models/Hayloft.blend), [location card](../Studio/Art/Locations/Hayloft.json), and [rehearsal views](../Studio/Examples/Hayloft/README.md). The [open shot specification](../Studio/Examples/Hayloft/Open.json) shows the door angle before the flash.
+
+### Lighting in the curtain scene
+
+Bring the window light in after the curtain opens. For a blackout, use a black lit guide with readable neutral and depth guides.
+
+### Visual callbacks
+
+In Issue 001 Edition 2, use `S01-143` to compare the hoop, children, smock, and black tangle of stitches. Use `S01-160` to distinguish the embroidered scene from the lace marked K. Check each working edition's index before reusing a callback. In the den, test whether the threatening snarl reads at phone width before the display base is revealed.
+
+## Archive and delivery
+
+Preserve the first edition and the original page digests of Issue 001 Edition 2. The two archived editions keep their historical delivery checks. Use the separate geometry check to inspect unresolved archive work. Reconstructed archive poses are estimates for comparison. Use the actual indexed shot for production revisions in a new edition directory.
+
+Defer motion production until the campaign ends. Prepare finished issues for PsychoReader using the [reader export guide](../Studio/Skills/campaign-comic/references/psychopomp.md). Compare the export against the approved lettered pages. Keep PDFs, working assets, and source material private. Publish only when requested. See the [Studio guide](../Studio/README.md) for private delivery and workspace setup.

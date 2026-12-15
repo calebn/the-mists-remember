@@ -3,6 +3,11 @@ set -eu
 cd "$(dirname "$0")"
 if [ "${1:-}" = setup ]; then
     git submodule update --init --checkout -- Studio
+    for name in "Issue guide.md" Templates; do
+        if [ ! -e "Studio/$name" ] && [ ! -L "Studio/$name" ]; then
+            ln -s "../$name" "Studio/$name"
+        fi
+    done
 fi
 if [ ! -f Studio/runtime/workspace.py ]; then
     echo 'Run ./comic setup to install the pinned workflow.' >&2
