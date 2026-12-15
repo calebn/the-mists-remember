@@ -2,6 +2,9 @@ import json
 from .costume import SHIELD_SOURCES, check_cast, check_keepsakes, shield
 
 
+NON_BIPEDS = {"VI"}
+
+
 def shot_inputs(key, shot, models_dir, sha):
     cast = shot["cast"]
     inputs = {}

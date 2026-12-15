@@ -4,12 +4,18 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from pose_review import bipeds
 from positions import changes, require_models
 from scene_review import ROOT, board, create, index, load, ready, stage
 from test_script_review import approved_fixture
 
 
 class PositionsTest(unittest.TestCase):
+    def test_walker_keeps_model_review_without_human_joint_limits(self):
+        self.assertEqual(bipeds({"cast": {"VI": {}, "Garrik": {}}}), {"Garrik"})
+        with self.assertRaisesRegex(ValueError, "VI.*3D"):
+            require_models({"panel_id": "B", "identity_cast": "VI"}, {})
+
     def test_visible_cast_always_requires_models(self):
         row = {"panel_id": "B", "identity_cast": "Ru,Aethelgard"}
         with self.assertRaisesRegex(ValueError, "Aethelgard, Ru.*3D"):
