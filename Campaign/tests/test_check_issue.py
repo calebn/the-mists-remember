@@ -96,6 +96,7 @@ class IssueTest(unittest.TestCase):
                     **json.loads(self.clearance.read_text()),
                     "status": "pass",
                     "supervisor": "fixture supervisor",
+                    "handling": {"survey": "No hands in the street view.", "items": {}},
                     "continuity": "The street is empty.",
                     "silent": "The lamp draws attention to the gate.",
                 }

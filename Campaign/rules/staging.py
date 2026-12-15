@@ -86,3 +86,50 @@ def verify_pose(key, actor, pose, fields):
         raise ValueError(
             f"{key} reconcile {actor} {field} with the shot. Expected {fields[field]}, staged {actual}."
         )
+
+
+def held_items(marks):
+    extras = marks.get("set HollowFarm extras")
+    items = {}
+    if extras in ("S0-135", "S0-137"):
+        items["Tobin"] = "Wulfric"
+    elif extras == "S0-136":
+        for actor in ("Wulfric", "Regnor"):
+            items[f"Tobin lift by {actor}"] = actor
+            items[f"Bank brace by {actor}"] = actor
+    if marks.get("shield") in ("carried", "raised"):
+        items["shield"] = "Regnor"
+    for name, state in marks.items():
+        if name.startswith("hat ") and state in ("Hand.L", "Hand.R"):
+            items[name] = name.removeprefix("hat ")
+    return items
+
+
+def extra_chains(scene, spec):
+    """Recover the passive child from the posed set meshes, including hidden limbs."""
+    if spec.get("set") != "HollowFarm" or spec["environment"].get("extras") != "S0-136":
+        return {}
+    from mathutils import Vector
+
+    def parts(label, count=2):
+        matches = [o for o in scene.objects if o.name.split(".")[0] == "Tobin " + label
+                   and not o.hide_render and o.matrix_world.translation.y < -5
+                   and 0 < o.matrix_world.translation.x < 2]
+        if len(matches) != count:
+            raise ValueError(f"Recheck the hoist set for {label}")
+        return sorted(matches, key=lambda ob: ob.matrix_world.translation.x, reverse=True)
+
+    def ends(obj):
+        middle = obj.matrix_world.translation
+        delta = obj.matrix_world.to_3x3() @ Vector((0, 0, 1))
+        delta = delta.normalized() * (delta.length - .4 * obj.matrix_world.to_scale().x)
+        return middle - delta, middle + delta
+
+    shoulders, waist = ends(parts("torso", 1)[0])
+    chains = {"spine": [waist, shoulders, parts("head", 1)[0].matrix_world.translation]}
+    for i, side in enumerate(("L", "R")):
+        chains["arm." + side] = [*ends(parts("sleeve")[i]), parts("relaxed palm")[i].matrix_world.translation]
+        chains["leg." + side] = [*ends(parts("thigh")[i]), parts("boot")[i].matrix_world.translation]
+    for joint, limb in (("shoulders", "arm"), ("hips", "leg")):
+        chains[joint] = [chains[limb + "." + side][0] for side in ("L", "R")]
+    return {"Tobin": chains}

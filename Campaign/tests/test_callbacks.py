@@ -122,6 +122,7 @@ class CallbackTest(unittest.TestCase):
             "reviewer": "supervisor",
             "evidence": "Hat visible.",
             "environment": "Gate still closed.",
+            "handling": {"survey": "The hat is worn and hands are out of frame.", "items": {}},
             "findings": [],
         }
         for notes in (

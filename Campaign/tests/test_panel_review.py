@@ -17,6 +17,7 @@ def mock_ink(test):
         "panel_review.proof_state.ink",
         return_value={
             "brief": {"panel": "fixture", "visible": {}},
+            "handling": {"survey": "Empty street", "items": {}},
             "census": {"reader": "independent census", "observed": {}, "uncertain": []},
         },
     )
@@ -46,6 +47,7 @@ def write_reports(issue, key, observations, issues=None):
             )
         if role == "staging":
             report["characters"] = {}
+            report["handling"] = {"survey": "No figures at the gate.", "items": {}}
             report["environment"] = "The gate remains closed."
         if role == "identity":
             report["identity"] = observations

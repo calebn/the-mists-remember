@@ -16,7 +16,7 @@ Start with the [identity registry](Identity.json) and the [character cards](../S
 - **Aethelgard.** Keep one quiver. In the approved rear view, the bow sits outside the quiver on screen left. Compare front, profile, and rear views. At phone size, check the cloak overlap, especially in 12.4. The old stair shot 08-04-v02 has the accessories on the opposite shoulder. Use it for actor placement. Track the hood and ragged banner separately. The ragged banner is part of her design.
 - **Krustus.** His starting wardrobe has patches and torn hems. The worn Hat of Vermin has one barred feather, berries, a tooth, and a tree charm on his right. Keep the stone crest separate. Use the [eight-angle reference](../Studio/Art/Models/Hat%20of%20Vermin/Reference.png). To rebuild the sheet from its renders with the lettering environment active, run `python3 ../Campaign/hat_sheet.py` from Studio. The [sheet layout script](hat_sheet.py) lives with the campaign.
 - **Wulfric.** Keep his broad black hat plain. The starting keepsake is the Wolf's Tooth. Preserve the printed medallion and light for historical review. Consult the keepsake register for the distinction between the printed scene and the checked starting assignments. In 3.9 trace the door hand to its sleeve and account for his other hand in his pocket.
-- **Regnor.** The starting keepsake is the Sunrise Medallion. Check it separately from the hand-and-eye emblem on the shield. Follow the shield review below.
+- **Regnor.** The starting keepsake is the Sunrise Medallion. Check it separately from the hand-and-eye emblem on the shield. Match the [Regnor character sheet](../Studio/Art/Characters/04%20Regnor%20Toebor.png) for his ivory cloak with sewn navy-trimmed edges. The hood hangs down at his nape, and the clasp sits at his throat. Follow the shield review below.
 - **Garrik and VI.** Garrik's strap cog sits on his right, and the book opens toward him to read. VI has five legs. Keep five separate contact points when the silhouette announces the leg count, and include VI in the 3D cast when visible.
 
 Other travelers start with intact clothing. Distinguish temporary water or dirt from damage, and track actual damage through repair. A cloak edge, banner, and scarf fringe belong to separate pieces.
@@ -38,6 +38,22 @@ Use the [portrait and costume study](../Studio/Art/Models/Regnor/README.md). For
 For every visible stowed shield record `shield.stowed_contact` with separate observations for `edge`, `shadow` and `folds`. Look for a raised side edge casting a narrow shadow on the cloak. Cloth must continue behind the rim. If the panel reads as embroidery or an inset, lift the silhouette clear, restore the shadow and retest the lower point at phone size. Report missing elements as a shield mismatch. If the crop hides a detail, describe why.
 
 Register the projection to Regnor using the shoulder line and belt for a rear view or the forearm and elbow for a carried view. Apply a single uniform scale to the complete model view. Fit the overlay to Regnor’s landmarks. Compare the same two rim landmarks at the same zoom, allowing for foreground occlusion. For a visible measurable span supply `shield.scale` with `landmarks`, `guide_px` and `ink_px`. If the drawing differs by more than 10% in either direction, mark a mismatch and specify the target span and the anchor to preserve. This tolerance is an editorial check. For a fragment with no reliable span, supply `scale.partial` naming what hides the rest and where the rim contacts the visible arm or cloak. A wholly hidden shield still needs a named cause. A change in apparent size due to camera depth or rotation is already included in the guide.
+
+## Hero introductions
+
+At script review, give each full-page introduction one unmistakable instant from play and a point of view that belongs to that character. Decide what the reader should feel before they see the name. Vary the timing across the cast. Anticipation, impact, a joke about to land and a held moment of danger each have their own rhythm. Use a distinct name treatment and one selective color accent that comes from the character or the scene. Keep class lines, bio captions and companion information legible in the series style.
+
+**Director’s poster test** — Would the player want to frame this page? Record the answer and the visible reason in the Director’s take at the small proof, then in the Director’s performance and phone read at ink review. Hide the lettering and point out the character’s expression, the line of movement and the effect on the scene. Read all the introductions together at phone size. If two could trade names and still work, strengthen the more generic performance. If the answer is hesitant, name the change that would earn a yes and send the shot back for another pass.
+
+**Face check for every introduction** — At phone width, cover the name and identify the featured character and their expression. Check again with all lettering visible. Preserve the gaze toward the action. A clear profile can work if the eye, nose and mouth remain readable. If a brim, hair, limb, prop, shadow or caption hides the performance, change the camera or the obstruction and retest. Check the actual ink even if the posed model passed.
+
+The Script Supervisor checks each visible limb from shoulder or hip to contact, how weight is supported, and which direction the equipment travels with the body. Verify physical distance in the set and visible distance in the page camera. Account for any foreshortening and natural occlusion. Recheck the cuts on both sides. Return physically unclear poses to blocking, lost acting to ink and covered action to lettering. Check the corrected image again with its neighbors before promoting it.
+
+Treat graphic flourishes as part of the printed page. Sound ripples, streaks, type textures and color accents can express a moment without adding a spell, an injury, a light source or a change of location to the story.
+
+### The rim rescue
+
+For the shared lift, follow Regnor’s right forearm and Wulfric’s left forearm under Tobin’s arms. Check each brace separately. Regnor’s left palm rests on the bank. Preserve the droop of Tobin’s arms over the supports. Reject a fist pinching the back of his shirt or an untraceable palm. Read the lift at phone width between the shelf and farmhouse carries.
 
 ## Rehearsals and callbacks
 
@@ -68,5 +84,7 @@ In Issue 001 Edition 2, use `S01-143` to compare the hoop, children, smock, and 
 ## Archive and delivery
 
 Preserve the first edition and the original page digests of Issue 001 Edition 2. The two archived editions keep their historical delivery checks. Use the separate geometry check to inspect unresolved archive work. Reconstructed archive poses are estimates for comparison. Use the actual indexed shot for production revisions in a new edition directory.
+
+Use Episode 1’s finished pages as the layout reference for the series. Ink reaches the page edges. Separate panels with thin dark gutters and keep folios and production labels in working boards or reader navigation. Character introductions use a full-bleed splash with a stylized name and the approved bio in on-art captions. Reserve room for those captions on the model-based small proof and check the face, gesture and action at phone width after lettering.
 
 Defer motion production until the campaign ends. Prepare finished issues for PsychoReader using the [reader export guide](../Studio/Skills/campaign-comic/references/psychopomp.md). Compare the export against the approved lettered pages. Keep PDFs, working assets, and source material private. Publish only when requested. See the [Studio guide](../Studio/README.md) for private delivery and workspace setup.
