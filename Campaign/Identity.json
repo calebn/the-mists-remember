@@ -1,7 +1,8 @@
 {
   "Wulfric": {
-    "references": ["Art/Sources/Wulfric.jpeg", "Art/Characters/03 Wulfric Lucifer.png"],
+    "references": ["Art/Sources/Wulfric.jpeg", "Art/Characters/03 Wulfric Lucifer.png", "Art/Models/Wulfric prop.png"],
     "traits": {
+      "silverthorn": {"value": "silver-ivory-lunar", "guide": "Where Silverthorn is visible, use cool silver with ivory, midnight-blue enamel and small gold lunar inlays. Keep the pointed silver silhouette visible when the framing allows. Compare the front and rear character studies and the unlettered ledge close-up. Preserve occlusions. The old brown blocking proxy is for pose only."},
       "wardrobe": {"value": "intact", "guide": "Show the fitted black coat with a finished capelet and clean lower hem. Remove shredded tiers."},
       "eyes": {"value": "red", "guide": "Paint the visible iris deep red around a dark pupil. Keep the small catchlight and brim shadow. Leave closed eyes closed."},
       "scars": {"value": "right-brow-x", "guide": "Place the crossed scar above his anatomical right brow. Match the shorter cuts below that eye and down the cheek to the portrait. Keep scars under the brim where it covers them."},

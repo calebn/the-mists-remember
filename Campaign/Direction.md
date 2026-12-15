@@ -88,3 +88,7 @@ Preserve the first edition and the original page digests of Issue 001 Edition 2.
 Use Episode 1’s finished pages as the layout reference for the series. Ink reaches the page edges. Separate panels with thin dark gutters and keep folios and production labels in working boards or reader navigation. Character introductions use a full-bleed splash with a stylized name and the approved bio in on-art captions. Reserve room for those captions on the model-based small proof and check the face, gesture and action at phone width after lettering.
 
 Defer motion production until the campaign ends. Prepare finished issues for PsychoReader using the [reader export guide](../Studio/Skills/campaign-comic/references/psychopomp.md). Compare the export against the approved lettered pages. Keep PDFs, working assets, and source material private. Publish only when requested. See the [Studio guide](../Studio/README.md) for private delivery and workspace setup.
+
+## Silverthorn · silver-ivory-lunar
+
+Where Silverthorn is visible, use cool silver with ivory, midnight-blue enamel and small gold lunar inlays. Keep the pointed silver silhouette visible when the framing allows. Compare the front and rear character studies and the unlettered ledge close-up. Preserve occlusions. The old brown blocking proxy is for pose only. The DM illustration governs the celestial motifs. The player’s photograph guides the cooler finish. Read the metallic glint as reflected light. The separate dagger, pendant and floating lights retain their own story beats.
