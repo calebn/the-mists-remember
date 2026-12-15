@@ -92,3 +92,9 @@ Defer motion production until the campaign ends. Prepare finished issues for Psy
 ## Silverthorn · silver-ivory-lunar
 
 Where Silverthorn is visible, use cool silver with ivory, midnight-blue enamel and small gold lunar inlays. Keep the pointed silver silhouette visible when the framing allows. Compare the front and rear character studies and the unlettered ledge close-up. Preserve occlusions. The old brown blocking proxy is for pose only. The DM illustration governs the celestial motifs. The player’s photograph guides the cooler finish. Read the metallic glint as reflected light. The separate dagger, pendant and floating lights retain their own story beats.
+
+## Weather at the crossing
+
+At Hollow Farm in Faerûn the sky and the air in the pit are dry. The cave floor may hold shallow pools. Tie each splash to a boot, a fall, or the creature disturbing the surface. Keep the distant stone, silhouettes, hats and clothes clear of rain streaks. Match the cool blue-white dancing lights across the shelf. Check the clean panels in sequence, especially the climb, the rescue and the doorstep. A dry Blender setting alone cannot confirm the weather painted in the ink.
+
+The first isolated drop beside Effie’s lifted boot starts the crossing. The sheet of rain divides dry dirt from Io’s cobbles in the next panel. Keep the boot suspended across that seam. Only then show sustained rain, wet clothing and the lantern above the eaves in Daggerford. This is the visual bridge approved for the comic. The players did not act out the crossing at the table.
