@@ -1,4 +1,4 @@
-# Only release files and public editorial tools belong in this checkout.
+# Allow only the release, campaign decisions, launcher and version pointers.
 *
 !/.gitignore
 !/README.md
@@ -6,9 +6,6 @@
 !/Templates/
 !/Templates/Story.md
 !/Templates/panels.tsv
-!/tools/
-!/tools/read_story.py
-!/tools/test_read_story.py
 !/Issues/
 !/Issues/[0-9][0-9][0-9]/
 !/Issues/*/README.md
@@ -18,3 +15,14 @@
 !/Issues/*/Pages/[0-9][0-9].png
 !/Issues/*/Lettering/
 !/Issues/*/Lettering/[0-9][0-9].json
+!/.gitmodules
+!/AGENTS.md
+!/comic
+!/Campaign/
+!/Campaign/README.md
+!/Campaign/Identity.json
+!/Campaign/production.json
+!/Campaign/assets.lock
+!/.agents/
+!/.agents/skills/
+!/.agents/skills/campaign-comic

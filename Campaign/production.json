@@ -1,0 +1,14 @@
+{
+  "edition": "Issues/001 - Five Hours Left/Edition 3",
+  "proof_page": "09",
+  "storage": {
+    "bucket": "mists-remember-production",
+    "region": "sfo3",
+    "service": "org.mists-remember.production-spaces"
+  },
+  "preview": {
+    "bucket": "mists-remember-previews",
+    "region": "sfo3",
+    "keychain_service": "org.mists-remember.preview-spaces"
+  }
+}

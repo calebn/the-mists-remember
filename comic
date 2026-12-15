@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ "${1:-}" = setup ]; then
+    git submodule update --init --checkout -- Studio
+fi
+if [ ! -f Studio/runtime/workspace.py ]; then
+    echo 'Run ./comic setup to install the pinned workflow.' >&2
+    exit 1
+fi
+expected=$(git rev-parse :Studio)
+actual=$(git -C Studio rev-parse HEAD)
+if [ "$expected" != "$actual" ]; then
+    echo 'Workflow changed. Save any Studio code edits, then run ./comic setup.' >&2
+    exit 1
+fi
+exec python3 -B Studio/runtime/workspace.py "$@"

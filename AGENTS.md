@@ -1,0 +1,9 @@
+# The Mists Remember
+
+Start by reading [the campaign bible](Campaign/README.md), [identity profiles](Campaign/Identity.json), [issue guide](Issue%20guide.md) and [production settings](Campaign/production.json). These files distinguish published events, character theories, unresolved conflicts and the active working edition. Use the pinned [campaign-comic skill](Studio/Skills/campaign-comic/SKILL.md) in this checkout. An installed personal skill can refer to a different version.
+
+For production, run `./comic doctor`. For an uninitialized checkout, run `./comic setup` first. Use the Studio folder as the working root for the skill. Keep publisher pages and the draft edition separate. Public readers can use the writing tools and published pages without production access. If private access is missing, specify the assets needed. Never substitute a different character, prop, location, or unapproved release.
+
+For a new issue, establish the last approved handoff, session evidence and spoiler cutoff. Keep table sources in a separate private session archive. If a closing state is still a draft, preserve its uncertainties and resolve the handoff before carrying it forward. Present the complete script to the user and wait for explicit approval of that revision before staging. Require the Director, Script Supervisor, photography check, small proof, independent reviews and judge. Keep every recheck tied to the actual file. Enduring character changes belong in both identity copies and the campaign decision notes. Verify them before saving.
+
+Use `./comic save` for the private workspace after a production checkpoint. Review the resulting DVC pointers. Commit only deliberate public changes. Keep recordings, transcripts, table identities, source artwork, unapproved pages, signed links, temporary credentials, preview records and private Git history out of GitHub. Never force-add an ignored path. Public publication requires a separate instruction.

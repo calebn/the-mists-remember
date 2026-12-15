@@ -1,0 +1,77 @@
+{
+  "Wulfric": {
+    "references": ["Art/Sources/Wulfric.jpeg", "Art/Characters/03 Wulfric Lucifer.png"],
+    "traits": {
+      "wardrobe": {"value": "intact", "guide": "Show the fitted black coat with a finished capelet and clean lower hem. Remove shredded tiers."},
+      "eyes": {"value": "red", "guide": "Paint the visible iris deep red around a dark pupil. Keep the small catchlight and brim shadow. Leave closed eyes closed."},
+      "scars": {"value": "right-brow-x", "guide": "Place the crossed scar above his anatomical right brow. Match the shorter cuts below that eye and down the cheek to the portrait. Keep scars under the brim where it covers them."},
+      "face": {"value": "charcoal-elf", "guide": "Keep the charcoal complexion, older angular cheekbones, clean jaw and long pointed ears. Let light affect the highlights without changing the base skin tone."},
+      "hair": {"value": "short-silver", "guide": "Sweep short silver-white hair back from the high temples. Trim long loose locks at the nape."},
+      "hat": {"value": "plain-black", "guide": "Restore the low broad black brim and plain crown. Reserve the feather and charm for Krustus."}
+    }
+  },
+  "Ru": {
+    "references": ["Art/Sources/Ru.jpeg", "Art/Characters/02 Zoruma Ru Vaelor.png", "Art/Characters/Ru earrings.png", "Art/Models/Rigid/Turnaround.png"],
+    "traits": {
+      "wardrobe": {"value": "intact", "guide": "Keep the teal fabric and colored trim intact. Distinguish intentional scarf fringe from tears."},
+      "eyes": {"value": "amber", "guide": "Keep the irises warm amber under the upper lids. Preserve a dark pupil and a small reflected highlight."},
+      "face": {"value": "periwinkle", "guide": "Restore the blue-violet skin, swept pointed ears and arched brows. Compare her cheekbones with her sister's."},
+      "hair": {"value": "garnet-braid", "guide": "Keep the dark red braid behind the head with loose curls near the face. Separate the braid from the scarf."},
+      "horns": {"value": "paired-back-sweep", "guide": "Follow the matching view on the approved turnaround. Trace two ridged arcs back and down behind the ears. Remove extra tips. Allow the far horn to disappear in profile."},
+      "bands": {"value": "three-per-horn", "guide": "Use three gold bands per horn at the approved spacing. Remove extra rings, retaining the darker natural ridges. Count only the exposed portion."},
+      "earrings": {"value": "two-coins-red-drop", "guide": "Use the earring study. Put two separate gold coin drops at the lobe, the larger lower toward the cheek, and a small red drop toward the tip."},
+      "scarf": {"value": "crimson-gold", "guide": "Match the patterned crimson cloth, gold border and fringe. Track the single scarf through the scene. Remove the neck wrap while the scarf is loose."}
+    }
+  },
+  "Aethelgard": {
+    "references": ["Art/Sources/Aethelgard.jpeg", "Art/Characters/01 Aethelgard Vaelor.png", "Art/Models/Rigid/Costumes.png"],
+    "traits": {
+      "wardrobe": {"value": "intact", "guide": "Use an intact woodland green cloak with a neat stitched border. Separate the deliberately torn red banner from the hem."},
+      "eyes": {"value": "hazel", "guide": "Keep the hazel irises beneath strong slanted brows. Preserve the watchful expression."},
+      "face": {"value": "wood-elf", "guide": "Match the warm complexion, high cheekbones and tapered ears to the portrait."},
+      "hair": {"value": "auburn-bob", "guide": "Return the tousled auburn waves to chin length. Keep the hair distinct from Ru's long braid."},
+      "carry": {"value": "left-single", "guide": "Match the costume view. Keep one quiver at her anatomical left, with the bow outside it and the hood inside. In rear view this is screen left."},
+      "banner": {"value": "red-raven", "guide": "Restore ragged red cloth and the spread-wing raven in front of a shield with a keep at its top. Follow the folds and keep it distinct from Ru's scarf."}
+    }
+  },
+  "Regnor": {
+    "references": ["Art/Sources/Regnor.jpeg", "Art/Characters/04 Regnor Toebor.png", "Art/Models/Regnor/Hand and eye.png", "Art/Models/Regnor/front.png", "Art/Models/Regnor/oblique.png", "Art/Models/Regnor/rear.png", "Art/Models/Regnor/stowed.png"],
+    "traits": {
+      "wardrobe": {"value": "intact", "guide": "Restore an intact ivory wool mantle with finished seams. The cloak falls behind the arm. Show chain mail and bracer from the elbow, with no sleeve made from the cloak."},
+      "face": {"value": "crooked-nose", "guide": "Keep the crooked bridge of the previously broken nose, strong clean-shaven jaw, lifted chin and weathered fair skin."},
+      "hair": {"value": "sandy-blond", "guide": "Match the short sandy-blond hair and expressive brows to the portrait."},
+      "handedness": {"value": "thumb-viewer-left", "guide": "Check each visible gold hand on the clasp, prayer token and shield against Hand and eye.png. Front view has one low splayed thumb on viewer left, four upright fingers, the shortest pinkie on viewer right and one centered eye. Replace mirrored or five-upright versions. Describe any foreshortening or occlusion."},
+      "clasp": {"value": "hand-and-eye", "guide": "Fasten the ivory cloak with a small brass hand-and-eye, separate from the prayer token. No rays or round disc."},
+      "shield": {"value": "portrait-starburst", "guide": "Match the broad shallow arch, riveted brass rim and worn navy face. Add a cuff and gold rays behind the hand on the shield only. Leave the reverse plain brown."},
+      "prayer_token": {"value": "hand-and-eye", "guide": "When visible, keep the separate gold hand-and-eye prayer token independent of the clasp and the bronze sunrise medallion. No rays."},
+      "shield_depth": {"value": "outside-cloak", "guide": "For a visible stowed shield, show the side edge above a narrow shadow on the cloak. Continue the cloth folds behind the rim. Record the camera or carry state when this contact is hidden."}
+    }
+  },
+  "Garrik": {
+    "references": ["Art/Sources/Garrik.jpeg", "Art/Characters/05 Garrik Ormund.png", "Art/Models/Rigid/Mounts.png"],
+    "traits": {
+      "wardrobe": {"value": "intact", "guide": "Keep the deep blue travel cloak and work clothes well maintained. Preserve the strap badge."},
+      "face": {"value": "broad-dwarf", "guide": "Match the broad nose, thick brows, warm olive skin and compact, stocky proportions."},
+      "hair": {"value": "black-curls", "guide": "Restore the swept black waves and full compact curly beard. Keep the curls distinct from the indigo cowl."},
+      "cog": {"value": "right-ten-six", "guide": "Place the brass cog on his anatomical right strap. Match ten teeth, six spokes and a central hub. Check the separate book emblem independently."}
+    }
+  },
+  "Krustus": {
+    "references": ["Art/Sources/Krustus.jpeg", "Art/Characters/06 Krustus Krandle.png", "Art/Models/Hat of Vermin/Reference.png"],
+    "traits": {
+      "wardrobe": {"value": "patched", "guide": "Preserve frayed, patched rust-red layers and uneven hems. Keep this wear specific to Krustus."},
+      "face": {"value": "weathered-elder", "guide": "Keep the ruddy weathered cheeks, creases around the eyes and prominent nose of the portrait."},
+      "hair": {"value": "silver-beard", "guide": "Match the unruly gray-white hair and long full beard to the study. Preserve the moustache over the upper lip."},
+      "hat": {"value": "right-knot", "guide": "Keep one barred feather, berries, curved tooth and tree charm together above his right temple. Follow the knot as the hat turns. Show the open underside for the rat."},
+      "crest": {"value": "stone-three-point-star", "guide": "Use the same flat round stone at the chest and in the hand. Engrave a three-pointed star on the exposed face. Keep the small tree on the hat charm."}
+    }
+  },
+  "VI": {
+    "references": ["Art/Models/VI stand.png", "Art/Characters/05 Garrik Ormund.png", "Art/Models/VI rest.png", "Art/Models/VI step.png"],
+    "traits": {
+      "shell": {"value": "dark-dome", "guide": "Use a dog-sized rounded dark metal shell with bronze trim, side cog and perforated guards. Keep the construct faceless."},
+      "lights": {"value": "four-horizontal", "guide": "Keep four ivory-gold panes in one horizontal strip on the front. Preserve the angle of the shell."},
+      "legs": {"value": "five", "guide": "Trace five independent legs against the matching pose. Remove stray feet and restore missing visible limbs. Account for feet behind the shell or another leg before repainting."}
+    }
+  }
+}
