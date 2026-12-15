@@ -1,0 +1,34 @@
+{
+  "title": "The Mists Remember",
+  "author": "The Daggerford party",
+  "creator": "Campaign Comic",
+  "reader_slug": "curse-of-strahd",
+  "fonts": {
+    "Voice": "Art/Lettering/Kalam-Bold.ttf",
+    "Story": "Art/Lettering/IMFeENrm28P.ttf",
+    "Impact": "Art/Lettering/Bangers-Regular.ttf"
+  },
+  "label_phrases": {
+    "Five hours left.": "End"
+  },
+  "portrait_prefix": "Art/Sources/",
+  "palette": {
+    "ink": "#1a1111",
+    "paper": "#fffae9",
+    "accent": "#ffe1a0",
+    "caption": "#f6dfb0",
+    "plaque": "#d8ad66",
+    "border": "#88552f",
+    "outline": "#130e0f",
+    "board": "#211c1b"
+  },
+  "labels": [
+    "On the wall",
+    "Stitching",
+    "Note"
+  ],
+  "in_art": [
+    "Stitching",
+    "Note"
+  ]
+}
