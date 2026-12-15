@@ -1,0 +1,20 @@
+# Only release files and public editorial tools belong in this checkout.
+*
+!/.gitignore
+!/README.md
+!/Issue guide.md
+!/Templates/
+!/Templates/Story.md
+!/Templates/panels.tsv
+!/tools/
+!/tools/read_story.py
+!/tools/test_read_story.py
+!/Issues/
+!/Issues/[0-9][0-9][0-9]/
+!/Issues/*/README.md
+!/Issues/*/Cover.png
+!/Issues/*/reader-layout.json
+!/Issues/*/Pages/
+!/Issues/*/Pages/[0-9][0-9].png
+!/Issues/*/Lettering/
+!/Issues/*/Lettering/[0-9][0-9].json
