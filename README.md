@@ -2,11 +2,19 @@
 
 A gothic horror comic drawn from our party’s *Curse of Strahd* campaign. Each issue follows what the characters knew when the session ended.
 
+## Issue 0 · The Hollow Farm Rescue
+
+When the ground gives way at Hollow Farm, six travelers follow a rope into the dark. A boy lies still beside a lantern on a ledge far below.
+
+[Read **The Hollow Farm Rescue** on Psychopomp Comics](https://psychopompcomics.com/comics/curse-of-strahd/issue0) · [Read all 26 pages here](Issues/000/)
+
+[<img src="Issues/000/Cover.png" width="350" alt="A rope drops from a fence post into a chasm above a glowing lantern.">](Issues/000/)
+
+## Issue 1 · Five Hours Left
+
 [Read **Five Hours Left** on Psychopomp Comics](https://psychopompcomics.com/comics/curse-of-strahd/issue1) · [Read all 12 pages here](Issues/001/) · [Series](https://psychopompcomics.com/curse-of-strahd)
 
 [<img src="Issues/001/Cover.png" width="350" alt="Five Hours Left. A red scarf blows through the iron gates of a moonlit manor.">](Issues/001/)
-
-## Issue 1 · Five Hours Left
 
 Every room in Daggerford is taken. The party settles for a dry hayloft. By the time the rain stops, a scarf has led them to a house with a warning written on the wall.
 
