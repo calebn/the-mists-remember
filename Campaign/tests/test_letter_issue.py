@@ -6,6 +6,7 @@ from unittest.mock import Mock
 
 from balloon_geometry import balloon_path, check_geometry
 from letter_issue import (
+    lettering,
     lettering_layout,
     lines_from_draft,
     place_art,
@@ -16,6 +17,37 @@ from letter_issue import (
 
 
 class LetteringTest(unittest.TestCase):
+    def test_whispers_keep_their_order_and_fade_across_the_gutters(self):
+        register_fonts()
+        canvas = Mock()
+        lettering(canvas, ["Sound", "mutter murmur mutter", 276, 473, 35])
+        words = [c.args[2] for c in canvas.drawCentredString.call_args_list if not c.kwargs]
+        self.assertEqual(words, ["mutter", "murmur", "mutter"])
+        sizes = [c.args[1] for c in canvas.setFont.call_args_list]
+        self.assertGreater(sizes[0], sizes[1])
+        self.assertGreater(sizes[1], sizes[2])
+        self.assertEqual(canvas.saveState.call_count, canvas.restoreState.call_count)
+
+    def test_introduction_treatments(self):
+        register_fonts()
+        for name, font, caps in (
+            ("Zoruma “Ru” Vaelor", "Voice", False),
+            ("Regnor Toebor", "Story", True),
+            ("Aethelgard “Ethie” Vaelor", "Impact", False),
+            ("Garrik Ormund", "Impact", False),
+            ("Krustus Krandle", "Voice", False),
+            ("Wulfric “Wolf” Lucifer", "Story", True),
+        ):
+            with self.subTest(name=name):
+                layout = lettering_layout(["Nameplate", name + "|· Role", 512, 78, 48])
+                self.assertEqual(layout[0], "nameplate")
+                self.assertLess(layout[1], 512)
+                self.assertEqual(layout[3:5], (font, [name.upper() if caps else name, "Role"]))
+        for tag, text, font in (("Bio", "Text", "Story"), ("Companion", "VI", "Impact"),
+                                ("Sound", "ZING", "Impact"), ("Sound", "KRAK", "Impact")):
+            layout = lettering_layout([tag, text, 512, 800, 28])
+            self.assertEqual((layout[0], layout[3]), ("text", font))
+
     def test_new_issue_uses_its_own_story(self):
         with TemporaryDirectory() as tmp:
             issue = Path(tmp)

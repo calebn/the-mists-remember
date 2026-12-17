@@ -95,3 +95,94 @@ def review_label(frame):
         if prop["mark"] is not None:
             label += " at " + str(prop["mark"])
         return f"Regnor’s shield · {label}"
+
+
+def art_cast(row, profiles):
+    extras = row.get("appearance_cast", "").split(",")
+    return sorted(set(profiles) | {name.strip() for name in extras if name.strip()})
+
+
+def art_tasks(frame):
+    finish = "director" if "direction" in frame else "staging"
+    verdict = (
+        " Each note needs status (pass, uncertain, pending or revise) and specific evidence."
+        " For any non-pass include repair, preserve and retest. Only a pass clears review."
+    )
+    return {
+        "identity": (
+            "Use $hair-makeup and $wardrobe. Record hair_makeup and wardrobe as separate"
+            " objects keyed by every name in art_cast ({} for empty cast). Each actor note"
+            " needs reference and visible matches or a concrete occlusion reason."
+            " Pass only the visible scope. Flag any missing required view." + verdict
+        ),
+        finish: (
+            "Run $image-deslop separately. Record image_deslop with observations in edges,"
+            " materials, native and phone (400px composite). Inspect the actual clean art"
+            " and final page, including seams and texture boundaries." + verdict
+        ),
+    }
+
+
+def art_notes(report, profiles):
+    if report["role"] == "identity":
+        for field in ("hair_makeup", "wardrobe"):
+            cast = report.get(field)
+            if not isinstance(cast, dict) or cast.keys() != set(profiles):
+                raise ValueError(f"{field} requires one review per art_cast member")
+            for actor, note in cast.items():
+                yield f"{field} {actor}", note, ("reference",)
+    else:
+        yield "image_deslop", report.get("image_deslop"), (
+            "edges", "materials", "native", "phone"
+        )
+
+
+def check_art(report, profiles, check_fields):
+    for label, note, fields in art_notes(report, profiles):
+        if not isinstance(note, dict) or note.get("status") not in (
+            "pass", "uncertain", "pending", "revise"
+        ):
+            raise ValueError(f"{label} needs a review status")
+        check_fields(note, ("evidence", *fields), label)
+        if note["status"] != "pass":
+            check_fields(note, ("repair", "preserve", "retest"), label)
+
+
+def art_repairs(report, profiles):
+    for label, note, _ in art_notes(report, profiles):
+        if note["status"] != "pass":
+            route = "generate" if note["status"] == "revise" else "inspect"
+            yield route, {
+                "department": label,
+                "evidence": note["evidence"],
+                "repair": note["repair"],
+                "preserve": note["preserve"],
+                "retest": note["retest"],
+            }
+
+
+def standalone_template():
+    return {
+        "art_cast": None,
+        "cast_evidence": "",
+        "reviewer": "",
+        "hair_makeup": {},
+        "wardrobe": {},
+        "image_deslop": dict.fromkeys(
+            ("status", "evidence", "edges", "materials", "native", "phone"), ""
+        ),
+    }
+
+
+def check_standalone(notes, check_fields):
+    cast = notes.get("art_cast")
+    if not isinstance(cast, list) or any(
+        not isinstance(name, str) or not name.strip() for name in cast
+    ) or len(set(cast)) != len(cast):
+        raise ValueError("List each visible character once in art_cast. Use [] for an empty scene.")
+    check_fields(notes, ("reviewer", "cast_evidence"), "Standalone art")
+    for role in ("identity", "director"):
+        report = dict(notes, role=role)
+        check_art(report, cast, check_fields)
+        for _, item in art_repairs(report, cast):
+            raise ValueError(f"{item['department']} needs review. {item['repair']}")

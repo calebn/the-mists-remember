@@ -51,6 +51,18 @@ def write_reports(issue, key, observations, issues=None):
             report["environment"] = "The gate remains closed."
         if role == "identity":
             report["identity"] = observations
+            for field in ("hair_makeup", "wardrobe"):
+                report[field] = {
+                    actor: dict(status="pass", reference="Portrait under the hat",
+                                evidence="Tight iris crop hides the rest.")
+                    for actor in packet["art_cast"]
+                }
+        if role in packet["art_reviews"] and role != "identity":
+            report["image_deslop"] = dict(
+                status="pass", evidence="Lamp stands clear of gate.",
+                edges="Iron outline continues past lamp.", materials="Grain stops at hinge.",
+                native="No seam around hinge.", phone="Gate reads against street."
+            )
         create(base / f"{role}.json", report)
     return base
 
@@ -89,6 +101,47 @@ class RoundTest(unittest.TestCase):
 
     def run_action(self, action):
         return rounds.run(self.issue, self.key, action)
+
+    def test_unrigged_extras_are_reviewed(self):
+        self.assertEqual(review_rules.art_cast({"appearance_cast": "Tobin, Ru"}, {"Ru": {}}),
+                         ["Ru", "Tobin"])
+
+    def test_each_department_is_required_before_judgment(self):
+        base = write_reports(self.issue, self.key, {})
+        for role, field in (("identity", "hair_makeup"), ("identity", "wardrobe"),
+                            ("staging", "image_deslop")):
+            path = base / f"{role}.json"
+            original = path.read_text()
+            report = load(path)
+            del report[field]
+            path.write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError, field):
+                self.run_action("judge")
+            path.write_text(original)
+        self.assertIn("$image-deslop", review_rules.art_tasks({"direction": {}})["director"])
+
+    def test_appearance_needs_the_right_cast_and_specific_evidence(self):
+        report = {"role": "identity", "hair_makeup": {}, "wardrobe": {}}
+        for field in ("hair_makeup", "wardrobe"):
+            with self.assertRaisesRegex(ValueError, field):
+                review_rules.check_art(report, {"Ru": {}}, rounds.check_fields)
+            report[field]["Ru"] = dict(status="pass", reference="Ru portrait", evidence="ok")
+            with self.assertRaisesRegex(ValueError, "evidence"):
+                review_rules.check_art(report, {"Ru": {}}, rounds.check_fields)
+            report[field]["Ru"]["evidence"] = "Shadow covers her left ear."
+        review_rules.check_art(report, {"Ru": {}}, rounds.check_fields)
+
+    def test_open_finish_blocks_acceptance_even_with_empty_judge_ballot(self):
+        base = write_reports(self.issue, self.key, {})
+        path = base / "staging.json"
+        report = load(path)
+        report["image_deslop"].update(status="revise", repair="Restore iron outline.",
+                                      preserve="Keep grain.", retest="Inspect hinge.")
+        path.write_text(json.dumps(report))
+        verdict(self.issue, self.key)
+        self.assertEqual(self.run_action("check")["next"], "generate")
+        with self.assertRaisesRegex(ValueError, "Restore iron"):
+            self.run_action("accept")
 
     def test_shield_review_needs_state_visibility_and_reason(self):
         base = write_reports(self.issue, self.key, {})

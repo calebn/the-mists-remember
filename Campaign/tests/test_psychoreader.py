@@ -14,20 +14,21 @@ FIRST = ROOT / "Issues/001 - Five Hours Left"
 
 
 class ReaderTest(unittest.TestCase):
-    def test_fullscreen_requires_the_clean_crop_even_for_narrow_panels(self):
+    def test_native_crop_must_cover_proof_frame_before_export(self):
         with TemporaryDirectory() as tmp:
             issue = Path(tmp)
             crop = issue / "Panels/S02-001/clean.png"
             crop.parent.mkdir(parents=True)
-            for pixels in (None, "1800x320", "430x2047", "2048x200", "300x2600"):
+            frames = panels([[610]], 1024, 610)
+            for pixels in (None, "1023x610", "2048x609", "1024x610", "1619x972", "2560x1536"):
                 with self.subTest(size=pixels):
                     if pixels:
                         subprocess.run(["magick", "-size", pixels, "xc:blue", crop], check=True)
-                    if pixels in ("2048x200", "300x2600"):
-                        check_sources(issue, ["S02-001"])
+                    if pixels in ("1024x610", "1619x972", "2560x1536"):
+                        check_sources(issue, ["S02-001"], frames)
                     else:
-                        with self.assertRaisesRegex(ValueError, "S02-001.*2048"):
-                            check_sources(issue, ["S02-001"])
+                        with self.assertRaisesRegex(ValueError, "S02-001.*clean.png"):
+                            check_sources(issue, ["S02-001"], frames)
 
     def test_reading_order_and_coordinates(self):
         frames = panels([[40, 30], [70]], 100, 70)

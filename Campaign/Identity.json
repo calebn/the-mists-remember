@@ -60,11 +60,11 @@
   "Krustus": {
     "references": ["Art/Sources/Krustus.jpeg", "Art/Characters/06 Krustus Krandle.png", "Art/Models/Hat of Vermin/Reference.png"],
     "traits": {
-      "wardrobe": {"value": "patched", "guide": "Preserve frayed, patched rust-red layers and uneven hems. Keep this wear specific to Krustus."},
+      "wardrobe": {"value": "patched", "guide": "Drape one heavy rust-red wool mantle in broad folds. Keep the sewn edge intact except for a frayed trailing corner near a small stitched patch. Show a worn cuff, a nick in the belted brown tunic hem and a patched knee where visible. Keep folds and trouser seams continuous."},
       "face": {"value": "weathered-elder", "guide": "Keep the ruddy weathered cheeks, creases around the eyes and prominent nose of the portrait."},
       "hair": {"value": "silver-beard", "guide": "Match the unruly gray-white hair and long full beard to the study. Preserve the moustache over the upper lip."},
       "hat": {"value": "right-knot", "guide": "Keep one barred feather, berries, curved tooth and tree charm together above his right temple. Follow the knot as the hat turns. Show the open underside for the rat."},
-      "crest": {"value": "stone-three-point-star", "guide": "Use the same flat round stone at the chest and in the hand. Engrave a three-pointed star on the exposed face. Keep the small tree on the hat charm."}
+      "crest": {"value": "stone-three-point-star", "guide": "The flat round stone is a separate hand-held prop. Never wear it as a pendant or chest ornament. Engrave a three-pointed star on the exposed face. Keep the small tree on the hat charm."}
     }
   },
   "VI": {

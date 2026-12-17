@@ -139,6 +139,12 @@ class DirectionTest(unittest.TestCase):
             rounds.read_report(base, "director", packet)
         report["page_read"] = "At 400px the rat and the upturned brim remain distinct."
         path.write_text(json.dumps(report))
+        self.assertIn("director", rounds.assignments(packet, base))
+        report["image_deslop"] = dict(
+            status="pass", evidence="Rat clears brim.", edges="Both ears distinct.",
+            materials="Fur stops at felt.", native="Whiskers intact.", phone="Gap clear."
+        )
+        path.write_text(json.dumps(report))
         self.assertNotIn("director", rounds.assignments(packet, base))
         self.data["panels"][1]["direction"]["cut"] = "Let the rat clear the frame."
         self.save()

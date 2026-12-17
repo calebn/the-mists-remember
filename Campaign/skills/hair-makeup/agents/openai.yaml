@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hair and Makeup"
+  short_description: "Check hair, skin and makeup against approved looks"
+  default_prompt: "Use $hair-makeup to review this comic image against approved references and scene state, then sign off or recommend the smallest correction."

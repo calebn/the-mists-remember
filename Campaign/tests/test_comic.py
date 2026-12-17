@@ -168,6 +168,27 @@ class SceneTest(unittest.TestCase):
                 **dict.fromkeys(ART, "wide crop"),
             )
             report.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "art_cast"):
+                art(image)
+            data.update(art_cast=["Ru"], reviewer="Proof reader",
+                        cast_evidence="Only Ru at the door.")
+            data["hair_makeup"]["Ru"] = dict(
+                status="pass", reference="Ru portrait", evidence="Part visible over brow."
+            )
+            report.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "wardrobe"):
+                art(image)
+            data["wardrobe"]["Ru"] = dict(
+                status="pass", reference="Ru study", evidence="Coin fringe intact."
+            )
+            report.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "image_deslop"):
+                art(image)
+            data["image_deslop"].update(
+                status="pass", evidence="Profile clears doorway.", edges="Hair clears lintel.",
+                materials="Wood grain stops at frame.", native="No seam.", phone="Gap holds."
+            )
+            report.write_text(json.dumps(data))
             self.assertIn("Reviewed", art(image))
             ref.write_bytes(b"new")
             with self.assertRaisesRegex(ValueError, "changed"):

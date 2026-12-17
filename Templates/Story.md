@@ -28,6 +28,57 @@ For each key clue, record what the party observed, who interpreted it, where it 
 
 Revisit the turns around the scene in the reviewed transcript. In the response column, pair a memorable line, risky choice or quirk with what someone did in response. Note any later echo and its source. Distinguish spoken dialogue, player-described action and table chatter. For overlapping action, read the surrounding unabridged turns and compare what each person does on the approach, at contact and on the way out. Check that the contrast survives without the punchline.
 
+## Fight choreography
+
+For each encounter, copy this [review](../Issue%20guide.md#fight-choreography) into the private notes. Name the choreographer, prior handoff, goal, stakes and actual stopping point. Attach a private map sketch and note any missing sources or disputed positions.
+
+| Phase and source time | Actor, goal and starting position | Attempt, response and confirmed result | New position, condition and pending action | Evidence or inference |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+| Phase | Coverage and reason | Pages or reason for compression | First confusing cut, repair and retest |
+| --- | --- | --- | --- |
+| | | | |
+
+- [ ] Choose cinematic real time, selective choreography or montage for each phase before scripting.
+- [ ] Account for each party member, companion and distinct opponent. Check reactions, missed attempts, elevation, separations and returns against the sources.
+- [ ] Trace the draft without lettering, then with it. Give the DP landmarks and the Script Supervisor outstanding continuity checks.
+- [ ] Record the version, result and next action separately for the script, blocking, clean art and phone proof. Recheck the neighboring panels after repairs.
+- [ ] If unresolved, record the last and next turn when known, everyone’s positions, effects, open outcomes and last map view. Reconcile the next session before continuing.
+
+### Montage and pacing pass
+
+The Fight Choreographer compares the current and proposed cuts using the [pacing guide](../Issue%20guide.md#montage-and-pacing-pass). Record an intentional hold when shortening would cost the reader a decision, laugh or spatial cue.
+
+| Draft and sequence | Simultaneous action or elapsed time | Technique and visible link | Beat to protect and tradeoff | Panels and pages before → after | First read, repair and retest |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+- [ ] Follow each participant and landmark before and after the cut. Check each panel depicts one instant.
+- [ ] Compare page turns with action alone and with lettering. Count the whole issue after repagination, including shared pages only once.
+- [ ] Hand the densest pages and deliberate pauses to the DP. Record board and phone checks separately when available.
+
+## Sequence continuity
+
+The writer starts this [task](../Issue%20guide.md#sequence-continuity) during the source read. Use one row per change of place, group, or viewpoint that the reader needs to follow. Include returns across scene breaks.
+
+| Source and cut | Last visible position and goal | What changes | Visible link to the next action | Inference or open question |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+- [ ] Read the setup and payoff around each page turn. Check the last appearance of each returning character.
+- [ ] Give a fresh reader the draft alone. Record the first confusing cut, repair, and result with and without captions.
+- [ ] Hand the shared view, landmarks, and sightlines to the Director and DP after approval. Name the returns the Script Supervisor should check.
+- [ ] Record separate board, clean art, and phone proof results with versions. Keep untested stages pending.
+
+## DP review
+
+The writer flags new locations, battlefield changes, split objectives, returning characters and changes of goal. The DP runs the [review](../Issue%20guide.md#dp-review) with all lettering hidden before each presentation. Keep this record private.
+
+| Draft and cut | What changed | Establishing panel and landmark | What the reader could follow | Repair and retest | Checks left for the boards |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
 ## Reading draft
 
 Replace these instructions with pages before running the reading views. Use brief descriptions of visible action and actual proposed lettering. Keep production instructions and source citations out of the read-through. Give each narration box its own line as below.

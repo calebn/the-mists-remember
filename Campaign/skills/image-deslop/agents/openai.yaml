@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image Deslop"
+  short_description: "Find and repair visual artifacts in generated art"
+  default_prompt: "Use $image-deslop to inspect this image for rendering artifacts and recommend the smallest fixes that preserve its style."
