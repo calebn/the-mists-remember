@@ -1,6 +1,14 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+if [ "${1:-}" = files ]; then
+    shift
+    if [ ! -f Studio/runtime/files.py ]; then
+        echo 'Initialize the workflow with git submodule update --init Studio.' >&2
+        exit 1
+    fi
+    exec python3 -B Studio/runtime/files.py "$@"
+fi
 if [ "${1:-}" = setup ]; then
     git submodule update --init --checkout -- Studio
     for name in "Issue guide.md" Templates; do

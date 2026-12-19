@@ -43,6 +43,8 @@ This repository contains selected releases and reusable production materials. Ke
 
 ## Production setup
 
+See the [project layout](Studio/Project%20layout.md) for source images, generated files, and the files each stage needs. Initialize the shared tools with `git submodule update --init Studio`. Run `./comic files` to check a public checkout or `./comic files --production` to include restored assets.
+
 The [published issue](Issues/001/) contains 12 pages. The working reference is the 14-page third edition. Its draft closing state and incomplete release review remain separate from publication approval.
 
 Start on macOS with Git, Python 3.12, [uv](https://docs.astral.sh/uv/), ImageMagick 7 and Poppler. A full restore needs a **read** grant on the private production Space. Keep it in your credential manager. Supply the access and secret keys to the process as `COMIC_ASSET_KEY` and `COMIC_ASSET_SECRET` through the credential manager. On the production Mac the launcher reads the existing Keychain item instead. Avoid saving credentials in this checkout or in shell history.
