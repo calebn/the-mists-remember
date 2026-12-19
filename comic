@@ -1,8 +1,25 @@
 #!/bin/sh
 set -eu
+if [ "${1:-}" = tablelight ]; then
+    shift
+    exec python3 -B "$(dirname "$0")/Campaign/rules/tablelight.py" "$@"
+fi
 cd "$(dirname "$0")"
+if [ "${1:-}" = files ]; then
+    shift
+    if [ ! -f Studio/runtime/files.py ]; then
+        echo 'Initialize the workflow with git submodule update --init Studio.' >&2
+        exit 1
+    fi
+    exec python3 -B Studio/runtime/files.py "$@"
+fi
 if [ "${1:-}" = setup ]; then
     git submodule update --init --checkout -- Studio
+    for name in "Issue guide.md" Templates; do
+        if [ ! -e "Studio/$name" ] && [ ! -L "Studio/$name" ]; then
+            ln -s "../$name" "Studio/$name"
+        fi
+    done
 fi
 if [ ! -f Studio/runtime/workspace.py ]; then
     echo 'Run ./comic setup to install the pinned workflow.' >&2

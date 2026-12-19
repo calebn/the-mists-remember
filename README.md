@@ -2,17 +2,27 @@
 
 A gothic horror comic drawn from our party’s *Curse of Strahd* campaign. Each issue follows what the characters knew when the session ended.
 
+## Issue 0 · The Hollow Farm Rescue
+
+When the ground gives way at Hollow Farm, six travelers follow a rope into the dark. A boy lies still beside a lantern on a ledge far below.
+
+[Read **The Hollow Farm Rescue** on Psychopomp Comics](https://psychopompcomics.com/comics/curse-of-strahd/issue0) · [Read all 26 pages here](Issues/000/)
+
+[<img src="Issues/000/Cover.png" width="350" alt="A rope drops from a fence post into a chasm above a glowing lantern.">](Issues/000/)
+
+## Issue 1 · Five Hours Left
+
 [Read **Five Hours Left** on Psychopomp Comics](https://psychopompcomics.com/comics/curse-of-strahd/issue1) · [Read all 12 pages here](Issues/001/) · [Series](https://psychopompcomics.com/curse-of-strahd)
 
 [<img src="Issues/001/Cover.png" width="350" alt="Five Hours Left. A red scarf blows through the iron gates of a moonlit manor.">](Issues/001/)
-
-## Issue 1 · Five Hours Left
 
 Every room in Daggerford is taken. The party settles for a dry hayloft. By the time the rain stops, a scarf has led them to a house with a warning written on the wall.
 
 The [issue folder](Issues/001/) includes the published cover, pages, editable lettering and panel layout. The page grid measures 1024 × 1536. Each layout row gives its bottom edge followed by the horizontal positions of any vertical dividers. In the lettering files, a vertical bar indicates a line break.
 
 ## Making a comic from a session
+
+Run the [script bake-off](Templates/Writers/README.md) to compare a close account of play with a story written for a newcomer. An independent judge reviews both. The editor combines them into one reading draft.
 
 The [campaign bible](Campaign/README.md) records character decisions and what the party knows. The [production workflow](https://github.com/calebn/comic-workflow) handles script approval, Blender staging, continuity review and lettering. The [issue guide](Issue%20guide.md) covers scene transitions, the seven caption questions, and visual continuity. Start with the [story template](Templates/Story.md) and keep a [panel index](Templates/panels.tsv) during production.
 
@@ -34,6 +44,8 @@ Replace the template path with your working draft when reviewing a script.
 This repository contains selected releases and reusable production materials. Keep recordings, session notes, player references, unpublished drafts, proof files and access links in the separate production archive. For another issue, add only the released cover, numbered pages, lettering and layout in a new issue folder. Inspect the staged files before pushing.
 
 ## Production setup
+
+See the [project layout](Studio/Project%20layout.md) for source images, generated files, and the files each stage needs. Initialize the shared tools with `git submodule update --init Studio`. Run `./comic files` to check a public checkout or `./comic files --production` to include restored assets.
 
 The [published issue](Issues/001/) contains 12 pages. The working reference is the 14-page third edition. Its draft closing state and incomplete release review remain separate from publication approval.
 
@@ -60,6 +72,23 @@ Setup checks out the pinned workflow, installs the locked environments, restores
 The [Studio submodule](https://github.com/calebn/comic-workflow) records the code version. [Campaign/assets.lock](Campaign/assets.lock) pins the Art, Examples and Issues directories through DVC. [Production settings](Campaign/production.json) select the active edition, proof page, and storage destinations. No keys belong in those files. Change [Identity.json](Campaign/Identity.json) and its restored copy together. Review every new reference path before committing publicly.
 
 To update an existing production checkout, save the current workspace first. Pull the campaign's changes and rerun `./comic setup`. If the doctor reports a mismatch, keep the edited workspace and compare it with a fresh checkout. Never use a forced clean in Studio. It contains ignored working files. Use an independent backup for raw sessions, private inputs outside the three asset directories, and any unfinished local changes.
+
+### Verify the campaign
+
+[Direction](Campaign/Direction.md) records the approved visuals, prop checks, scene examples and delivery conventions. [Style](Campaign/style.json) sets credits, lettering, palette and the existing reader route. [Production settings](Campaign/production.json) identify the cast model, example and archived editions. Keep new editions outside the archive list.
+
+The [campaign rules](Campaign/rules/) run inside the pinned workflow. Use `costume.py` for ownership and carried states, `staging.py` for pose checks and render evidence, `details.py` for rigid projections and `review.py` for the artist's observations. The [hat reference generator](Campaign/hat_sheet.py) runs from Studio. Treat these files as executable code. Inspect changes before running a checkout from another source.
+
+After setup, run the checks from the campaign root.
+
+```sh
+./comic doctor
+(
+    cd Studio
+    .lettering/bin/python -B -m unittest discover -s tools
+    PYTHONPATH=tools .lettering/bin/python -B -m unittest discover -s ../Campaign/tests
+)
+```
 
 ### Preview and delivery
 

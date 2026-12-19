@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wardrobe"
+  short_description: "Check costume layers, wear and changes by character"
+  default_prompt: "Use $wardrobe to review this comic image against approved references and scene state, then sign off or recommend the smallest correction."

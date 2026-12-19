@@ -10,5 +10,18 @@
     "bucket": "mists-remember-previews",
     "region": "sfo3",
     "keychain_service": "org.mists-remember.preview-spaces"
+  },
+  "rules": true,
+  "archives": {
+    "Issues/001 - Five Hours Left": "unreviewed",
+    "Issues/001 - Five Hours Left/Edition 2": "proofs"
+  },
+  "examples": [
+    "Examples/Gate"
+  ],
+  "master": "Party.blend",
+  "archive_stories": {
+    "Issues/001 - Five Hours Left": "Issues/001 - Five Hours Left/Story revision.md",
+    "Issues/001 - Five Hours Left/Edition 2": "Issues/001 - Five Hours Left/Story revision.md"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "Issues.dvc": "outs:\n- md5: 4c5fcacea04cc4b91391da4595ae80ca.dir\n  size: 1805520100\n  nfiles: 4655\n  hash: md5\n  path: Issues\n",
-  "Examples.dvc": "outs:\n- md5: 94fdbe45ea1c4656255f035a1ac939b4.dir\n  size: 16308103\n  nfiles: 63\n  hash: md5\n  path: Examples\n",
-  "Art.dvc": "outs:\n- md5: a0d08c665c3358fc8af0f2386e0558ff.dir\n  size: 142151591\n  nfiles: 142\n  hash: md5\n  path: Art\n"
+  "Issues.dvc": "outs:\n- md5: 3ea1df90b708de2679d067a761f3d2d7.dir\n  size: 20373781249\n  nfiles: 35476\n  hash: md5\n  path: Issues\n",
+  "Examples.dvc": "outs:\n- md5: db36ba3cb218774c89f155fcf7dec033.dir\n  size: 18156183\n  nfiles: 83\n  hash: md5\n  path: Examples\n",
+  "Art.dvc": "outs:\n- md5: 2193b19999882145df70a695de319405.dir\n  size: 756299104\n  nfiles: 1110\n  hash: md5\n  path: Art\n"
 }

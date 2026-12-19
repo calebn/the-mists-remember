@@ -1,0 +1,75 @@
+{
+  "title": "The Mists Remember",
+  "author": "The Daggerford party",
+  "creator": "Campaign Comic",
+  "reader_slug": "curse-of-strahd",
+  "fonts": {
+    "Voice": "Art/Lettering/Kalam-Bold.ttf",
+    "Story": "Art/Lettering/IMFeENrm28P.ttf",
+    "Impact": "Art/Lettering/Bangers-Regular.ttf"
+  },
+  "label_phrases": {
+    "Io": "End",
+    "Five hours left.": "End",
+    "mutter mutter|murmur mutter": "End",
+    "Hollow Farm ·|A Session Zero practice adventure": "Series",
+    "creeeeak": "End",
+    "WHACK": "Series",
+    "THOK": "Series",
+    "CLANG": "Series",
+    "YOINK": "Series",
+    "mutter mutter|mutter": "End",
+    "mutter murmur mutter": "End",
+    "KLANG": "FX",
+    "hmmmm": "End",
+    "KLIK": "FX",
+    "tik": "End",
+    "WHUFF": "FX",
+    "THUD": "FX",
+    "ping": "End",
+    "ZING": "FX",
+    "KRAK": "FX"
+  },
+  "sound_trails": {
+    "mutter murmur mutter": [
+      [0, 0, 1.0, 0],
+      [65, 148, 0.86, -88],
+      [405, 192, 0.64, -89]
+    ]
+  },
+  "introductions": {
+    "Nameplate": {
+      "font": "Voice", "subtitle_size": 28, "fill": "#ffd478", "echo": "#ba3031",
+      "treatments": {
+        "Regnor Toebor": {"font": "Story", "caps": true, "fill": "#fff9db", "edge": "#bb8939", "echo": "#102448"},
+        "Aethelgard “Ethie” Vaelor": {"font": "Impact", "fill": "#c3fba0", "edge": "#f2fff6", "echo": "#144632", "slant": 0.14},
+        "Aethelgard “Effie” Vaelor": {"font": "Impact", "fill": "#c3fba0", "edge": "#f2fff6", "echo": "#144632", "slant": 0.14},
+        "Garrik Ormund": {"font": "Impact", "fill": "#e4a055", "edge": "#ffdc81", "echo": "#743011"},
+        "Krustus Krandle": {"fill": "#e9522a", "edge": "#ffe6af", "echo": "#491918", "rise": 2},
+        "Wulfric “Wolf” Lucifer": {"font": "Story", "caps": true, "fill": "#deebfd", "echo": "#060912", "rule": "#ba3737"}
+      }
+    },
+    "Companion": {"font": "Impact", "fill": "#ffca7d"},
+    "Bio": {"font": "Story", "fill": "#fff0d4"}
+  },
+  "portrait_prefix": "Art/Sources/",
+  "palette": {
+    "ink": "#1a1111",
+    "paper": "#fffae9",
+    "accent": "#ffe1a0",
+    "caption": "#f6dfb0",
+    "plaque": "#d8ad66",
+    "border": "#88552f",
+    "outline": "#130e0f",
+    "board": "#211c1b"
+  },
+  "labels": [
+    "On the wall",
+    "Stitching",
+    "Note"
+  ],
+  "in_art": [
+    "Stitching",
+    "Note"
+  ]
+}
