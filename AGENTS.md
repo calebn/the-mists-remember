@@ -10,6 +10,16 @@ Before presenting each script revision, have the Director of Photography run the
 
 ## Comic production
 
+During source review, log every new NPC, character and creature, including unnamed figures and mobs, in the [private cast register](Templates/Story.md#new-cast). After script approval, require a [full 3D model and perspective studies](Issue%20guide.md#new-cast) for each before blocking. Verify existing assets before reuse. Recheck new forms and distinct variants.
+
+For new and returning cast, follow the [model and pose checks](Issue%20guide.md#model-and-pose-checks) after script approval and again in the shot camera. Keep the [private model and pose record](Templates/Story.md#model-and-pose-record) with the issue. Carry unresolved angles and contacts into direction and review. Hold affected ink until the exact pose clears.
+
+Run the [script bake-off](Templates/Writers/README.md) during story parsing and writing. Require independent transcript and reader scripts, a separate judge and one synthesis. Record the [private results](Templates/Story.md#script-bake-off) and follow the revision rules before presenting the reading draft.
+
+Before drawing a posed figure, include the [camera pose brief](Issue%20guide.md#at-the-board-and-again-on-the-ink) and the approved render. Reblock new turns and grips. Compare head, chest, hips and contacts independently on the ink.
+
+Apply [the repeat-revision checks](Issue%20guide.md#prevent-repeat-revisions) during planning, blocking, inking and repairs. Test a recurring treatment on a difficult example before extending it. Reconcile the exact panel list and check the final composite before closing a batch.
+
 Require all three [art reviews](Issue%20guide.md#mandatory-art-reviews) before accepting ink, studies, standalone art or covers. For character art, prepare [Hair and Makeup](Campaign/skills/hair-makeup/SKILL.md) and [Wardrobe](Campaign/skills/wardrobe/SKILL.md) before painting. Require [separate appearance sign-offs](Issue%20guide.md#character-appearance) from the Identity reviewer on the current proof before accepting ink.
 
 For generated art, run the [Image Deslop pass](Issue%20guide.md#image-deslop) with [$image-deslop](Campaign/skills/image-deslop/SKILL.md) on the current clean image, after repairs and on the final composite at reading size. Keep the blind census independent. Include studies, covers and standalone artwork. Keep finish findings separate from Script Supervisor continuity checks. This pass cannot approve the script, staging or release.

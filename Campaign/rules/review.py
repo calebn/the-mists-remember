@@ -1,10 +1,28 @@
 from math import isfinite
 from .costume import shield
+from .staging import NON_BIPEDS
 
 
 def staging_prompt(frame):
+    prompt = ""
+    if frame.get("pose_cast"):
+        prompt = (
+            " Read the clean ink first at native and phone scale. Record pose_read per"
+            " pose_cast member. Give ink and guide objects, each with hips, chest and head"
+            " (left/right/front/back/hidden, in screen space). Compare the camera projection"
+            " to the actual ink independently. Give landmarks (nose, ear, nape, collar,"
+            " shoulder line and belt), contacts (trace limbs to supports), phone, evidence"
+            " and status (pass, revise or uncertain). For hidden parts include occlusion."
+            " Check the current model and pose record for this angle and any open holds."
+            " Compare the posed costume and prop attachments with the reverse view."
+            " Check fingers, soles and garment clearance against actual surfaces."
+            " Record any unresolved contact as uncertain or revise with a retest."
+            " A static study cannot clear a changed grip, camera or support."
+            " For changed facing or opposing head and chest, inspect the alternate view"
+            " and record alternate evidence. If unresolved include repair, preserve and retest."
+        )
     if "shield" in frame:
-        return (
+        prompt += (
             " Compare Regnor’s shield with the projected view. Record shield.state, "
             "shield.visibility (visible, hidden or mismatch) and shield.evidence. "
             "For hidden identify the occluder or frame edge. For mismatch file a finding. "
@@ -17,12 +35,44 @@ def staging_prompt(frame):
             "For visible stowed record stowed_contact with edge, shadow, folds. Show raised thickness outside cloak, "
             "contact shadow and folds passing behind. Repair any mismatch."
         )
-    return ""
+    return prompt
 
 
 def review_staging(report, frame, check_fields):
+    if frame.get("pose_cast"):
+        poses = report.get("pose_read")
+        if not isinstance(poses, dict) or set(poses) != set(frame["pose_cast"]):
+            raise ValueError("Record pose_read for each blocked biped")
+        for actor, note in poses.items():
+            check_pose_read(actor, note, check_fields)
+        if "direction" not in frame and "image_deslop" not in report:
+            raise ValueError("Staging must also review image_deslop without a Director")
     if "shield" in frame:
         check_shield_review(report, frame["shield"]["state"], check_fields)
+
+
+def check_pose_read(actor, note, check_fields):
+    if not isinstance(note, dict) or note.get("status") not in ("pass", "revise", "uncertain"):
+        raise ValueError(f"{actor} needs a pose review status")
+    check_fields(note, ("landmarks", "contacts", "phone", "evidence"), actor)
+    parts = ("hips", "chest", "head")
+    for source in ("ink", "guide"):
+        pose = note.get(source)
+        if not isinstance(pose, dict) or any(
+            pose.get(k) not in ("left", "right", "front", "back", "hidden") for k in parts
+        ):
+            raise ValueError(f"{actor} record {source} hips, chest and head facing")
+        if any(pose[k] == "hidden" for k in parts):
+            check_fields(note, ("occlusion",), actor)
+    ink, guide = note["ink"], note["guide"]
+    changed = any(ink[k] != guide[k] and "hidden" not in (ink[k], guide[k]) for k in parts)
+    opposite = {"left": "right", "right": "left", "front": "back", "back": "front"}
+    if changed or opposite.get(ink["head"]) == ink["chest"]:
+        if note["status"] == "pass":
+            raise ValueError(f"{actor} facing conflict. Reblock or correct the ink before passing")
+        check_fields(note, ("alternate",), actor)
+    if note["status"] != "pass":
+        check_fields(note, ("repair", "preserve", "retest"), actor)
 
 
 def check_shield_review(report, expected, check_fields):
@@ -82,6 +132,9 @@ def check_shield_review(report, expected, check_fields):
 
 def frame_details(spec):
     view = {}
+    actors = sorted(spec.get("cast", {}).keys() - NON_BIPEDS)
+    if actors:
+        view["pose_cast"] = actors
     if "Regnor" in spec.get("cast", {}):
         carry, mark = shield(spec["cast"]["Regnor"])
         view["shield"] = {"state": carry, "mark": mark}
@@ -108,7 +161,7 @@ def art_tasks(frame):
         " Each note needs status (pass, uncertain, pending or revise) and specific evidence."
         " For any non-pass include repair, preserve and retest. Only a pass clears review."
     )
-    return {
+    tasks = {
         "identity": (
             "Use $hair-makeup and $wardrobe. Record hair_makeup and wardrobe as separate"
             " objects keyed by every name in art_cast ({} for empty cast). Each actor note"
@@ -121,6 +174,9 @@ def art_tasks(frame):
             " and final page, including seams and texture boundaries." + verdict
         ),
     }
+    if frame.get("pose_cast") and finish != "staging":
+        tasks["staging"] = " Check pose_read against the current panel and both cuts."
+    return tasks
 
 
 def art_notes(report, profiles):
@@ -131,6 +187,11 @@ def art_notes(report, profiles):
                 raise ValueError(f"{field} requires one review per art_cast member")
             for actor, note in cast.items():
                 yield f"{field} {actor}", note, ("reference",)
+    elif report["role"] == "staging" and "pose_read" in report:
+        for actor, note in report["pose_read"].items():
+            yield f"pose {actor}", note, ("landmarks", "contacts", "phone")
+        if "image_deslop" in report:
+            yield "image_deslop", report["image_deslop"], ("edges", "materials", "native", "phone")
     else:
         yield "image_deslop", report.get("image_deslop"), (
             "edges", "materials", "native", "phone"

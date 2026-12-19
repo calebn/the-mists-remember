@@ -125,6 +125,21 @@ class CallbackTest(unittest.TestCase):
             "handling": {"survey": "The hat is worn and hands are out of frame.", "items": {}},
             "findings": [],
         }
+        report["pose_read"] = {
+            name: dict(
+                ink=dict(hips="hidden", chest="hidden", head="hidden"),
+                guide=dict(hips="hidden", chest="hidden", head="hidden"),
+                occlusion="Only the hat is inside the fixture crop.",
+                landmarks="Brim and pin are the only visible landmarks.",
+                contacts="No limbs in frame.", phone="Pin still visible.",
+                status="pass", evidence="The hat fills the frame.",
+            )
+            for name in ("Aethelgard", "Krustus")
+        }
+        report["image_deslop"] = dict(
+            status="pass", evidence="Hat reads clearly.", edges="Continuous brim.",
+            materials="Pin distinct from felt.", native="No seams.", phone="Pin still clear.",
+        )
         for notes in (
             {},
             {"wrong": "Seen"},

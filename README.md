@@ -22,6 +22,8 @@ The [issue folder](Issues/001/) includes the published cover, pages, editable le
 
 ## Making a comic from a session
 
+Run the [script bake-off](Templates/Writers/README.md) to compare a close account of play with a story written for a newcomer. An independent judge reviews both. The editor combines them into one reading draft.
+
 The [campaign bible](Campaign/README.md) records character decisions and what the party knows. The [production workflow](https://github.com/calebn/comic-workflow) handles script approval, Blender staging, continuity review and lettering. The [issue guide](Issue%20guide.md) covers scene transitions, the seven caption questions, and visual continuity. Start with the [story template](Templates/Story.md) and keep a [panel index](Templates/panels.tsv) during production.
 
 ### Reading the script

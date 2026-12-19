@@ -1,5 +1,9 @@
 #!/bin/sh
 set -eu
+if [ "${1:-}" = tablelight ]; then
+    shift
+    exec python3 -B "$(dirname "$0")/Campaign/rules/tablelight.py" "$@"
+fi
 cd "$(dirname "$0")"
 if [ "${1:-}" = files ]; then
     shift

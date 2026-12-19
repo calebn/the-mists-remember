@@ -4,11 +4,22 @@ Read the [series direction](Direction.md) for model studies, scene-specific deci
 
 ## The company
 
+Approved standing heights in boots, measured to the crown before hair, horns or hats. Regnor’s height comes from his introduction and Krustus’s from his sheet. The remaining four are approved comic proportions.
+
+| Character | Height | Approximate cm |
+| --- | --- | --- |
+| Regnor | 6′4″ | 193 |
+| Wulfric | 6′0″ | 183 |
+| Krustus | 5′8″ | 173 |
+| Aethelgard | 5′7″ | 170 |
+| Ru | 5′6″ | 168 |
+| Garrik | 4′4″ | 132 |
+
 - **Aethelgard Vaelor**, also called **Ethie**, is a wood elf with hazel eyes, chin-length auburn waves and a green cloak. She carries one quiver on her left and a ragged red raven banner. Keep the banner distinct from Ru's scarf.
 - **Zoruma Ru Vaelor**, **Ru**, is Aethelgard's sister. She has blue-violet skin, amber eyes, a dark red braid, two backward-sweeping horns with three gold bands each, and a crimson-and-gold scarf. Her earrings have two gold coin drops and a small red drop.
-- **Wulfric Lucifer** is an older charcoal-skinned elf with red eyes, short silver hair, a crossed scar over his right brow and a plain black broad-brimmed hat. His fitted black coat is intact.
+- **Wulfric Lucifer** is an older charcoal-skinned elf with red eyes, short silver hair, a crossed scar over his right brow and a plain black broad-brimmed hat. His fitted black coat has a high standing collar that rises beside his jaw and wraps the nape above the capelet. [Silverthorn](Direction.md#silverthorn--silver-ivory-lunar) is his one-handed crossbow and shortsword. The approved comic design has a swept pistol grip, an 80 cm overall length and a 51.8 cm span.
 - **Regnor Toebor** has a crooked nose, short sandy-blond hair, an ivory mantle and a navy shield. His hand-and-eye clasp and prayer token are separate objects. Only the shield emblem has rays, check the hand's orientation against the study.
-- **Garrik Ormund** is a stocky dwarf with dark curls and beard, a blue cloak and a brass cog on his right strap. The cog has ten teeth and six spokes.
+- **Garrik Ormund** is a stocky dwarf with swept-back black waves and a compact dark beard, a blue cloak and a brass cog on his right strap. The cog has ten teeth and six spokes.
 - **Krustus Krandle** is a weathered elder with a silver beard and patched rust-red layers. His hat carries a feather, berries, tooth and tree charm together on his right. His hand-held stone bears a three-pointed star. He never wears it around his neck.
 - **VI** is Garrik's faceless, dog-sized construct. Its dark domed shell has bronze trim, four horizontal light panes and five legs. Account for hidden legs before adding or removing one.
 

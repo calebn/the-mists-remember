@@ -13,11 +13,13 @@ Use one row per article, from base layers to outerwear, footwear, headwear and a
 
 Track only changes after that. Record the beat, source, article, old and new state. Follow removal, lending, repurposing, wetness, tears and repairs through the next clear appearance. A loan updates both characters with one shared article. A crop never removes an item from the inventory. Route unexplained state changes to the Script Supervisor.
 
+During [model preparation](../../../Issue%20guide.md#model-and-pose-checks), match the inventory to the saved rig. Check the attachment and scale of each visible article or carried prop at rest and in the hardest pose. Inspect the reverse and contact close-up for sleeve breakthroughs, collar clearance, floating straps and jewelry intersecting cloth. Coordinate shared boundaries with Hair and Makeup. Record the precise angle and action that passed or needs repair.
+
 ## Compare each appearance
 
 After the blind census, read the silhouette at publication size. At native resolution trace each visible article from attachment to hem. Check layer order, sleeve transitions, belt paths, closures, seams and the reverse view. Project the wearer’s left and right through turns and reflections. Allow folds, foreshortening, wind and colored light. Compare adjacent accepted views in story order against the original references to catch gradual drift.
 
-Classify each expected article as visible, obscured with cause, off body with source, or unexplained. Flag invented duplicates and borrowed details from another character. Distinguish design wear from new damage. For Krustus, follow the hat knot over his right temple as he turns. Check the mantle’s broad wool folds and mostly sewn edge. Preserve the frayed trailing corner by the patch. Repeated sawtooth cuts along every fold need a local hem repair.
+Classify each expected article as visible, obscured with cause, off body with source, or unexplained. Flag invented duplicates and borrowed details from another character. Distinguish design wear from new damage. For Wulfric, check the standing collar separately from the coat and capelet at both native and reading size. Identify where its upper edge meets the jaw or nape and what separates the two layers. Record any occlusion. For Krustus, follow the hat knot over his right temple as he turns. Check the mantle’s broad wool folds and mostly sewn edge. Preserve the frayed trailing corner by the patch. Repeated sawtooth cuts along every fold need a local hem repair.
 
 ## Review a supplied crop
 

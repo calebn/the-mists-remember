@@ -16,6 +16,30 @@ Write a short, continuous telling in your own words. Give the characters active 
 
 Check each player and companion against the unabridged session. Record one meaningful action or reaction and its source time where available. Flag gaps between appearances and distinguish inferred background positions from reported actions.
 
+## New cast
+
+Follow the [first-encounter workflow](../Issue%20guide.md#new-cast). Start during source review. Add this register to older issues when revising. Reconcile it with the source reviewer’s list after judging. Keep revealing identities out of the reading draft. Complete asset work after script approval and before blocking.
+
+| Stable identity or mob instance | First cue and visible evidence | Scale, gear, movement and unknowns | New, variant or verified reuse | Private model and version | Perspective sheet, scale and action views | Reviewers, verdict, repairs and retest |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
+
+Record any clue-only names separately. For a shared mob design list its instances and differences. Before blocking, check every row against the current files and link cleared assets to the production brief.
+
+## Model and pose record
+
+Use the [model and pose checks](../Issue%20guide.md#model-and-pose-checks) for new and returning cast. Add this section when revisiting older issues. Link existing evidence once per model version. Copy the action row for each distinct test. Include private paths and digests for models, studies and shot files.
+
+| Actor, form and equipment | Sources, corrections and inferred details | Model version, scale and attachments | Lineup, turnaround and grayscale comparison | Hair and Makeup, Wardrobe and review links | Cleared uses and limits |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+| Action and affected panels | Model version, shot camera and pose brief | Reverse and contact views | Joint, grip, support and cloth findings | Hold, repair and retest evidence | Judge, verdict and exact scope |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+Carry each hold into the affected shot brief. Name the occluder or missing evidence, who will recheck it and which view will resolve it. Reopen dependent rows when a source, model, outfit, pose or camera changes. Keep the prior verdict attached to its original files.
+
 ## Scene plan
 
 Add one row per scene. A scene may last several pages. An exchange can play out in a look or an action.
@@ -78,6 +102,22 @@ The writer flags new locations, battlefield changes, split objectives, returning
 | Draft and cut | What changed | Establishing panel and landmark | What the reader could follow | Repair and retest | Checks left for the boards |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
+
+## Script bake-off
+
+Keep the [writer and judge files](Writers/README.md) private. Link the exact versions used below.
+
+| Check | Owner, version and private file | Findings, repairs and open questions |
+| --- | --- | --- |
+| Source coverage, cutoff and independent encounter list | | |
+| Transcript script and page index | | |
+| Reader script and adaptation notes | | |
+| Blind reading order, key and first impressions | | |
+| Editor assessment and judge’s scene decisions | | |
+| Synthesis and disposition of every encounter | | |
+| Fresh read, repaired joins and judge recheck | | |
+
+Record which decisions this revision reopens and where the last affected payoff falls. Carry unresolved checks into the reviews above and below.
 
 ## Reading draft
 

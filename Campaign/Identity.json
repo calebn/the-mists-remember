@@ -1,8 +1,10 @@
 {
   "Wulfric": {
-    "references": ["Art/Sources/Wulfric.jpeg", "Art/Characters/03 Wulfric Lucifer.png", "Art/Models/Wulfric prop.png"],
+    "height_inches": 72,
+    "references": ["Art/Sources/Wulfric.jpeg", "Art/Characters/03 Wulfric Lucifer.png", "Art/Models/Wulfric prop.png", "Art/Models/Silverthorn/Design.jpg", "Art/Models/Silverthorn/Fit.jpg"],
     "traits": {
-      "silverthorn": {"value": "silver-ivory-lunar", "guide": "Where Silverthorn is visible, use cool silver with ivory, midnight-blue enamel and small gold lunar inlays. Keep the pointed silver silhouette visible when the framing allows. Compare the front and rear character studies and the unlettered ledge close-up. Preserve occlusions. The old brown blocking proxy is for pose only."},
+      "silverthorn": {"value": "silver-ivory-lunar", "guide": "Where Silverthorn is visible, use cool silver with ivory, midnight-blue enamel and small gold lunar inlays. Keep the pointed silver silhouette visible when the framing allows. Compare the front and rear character studies and the unlettered ledge close-up. Preserve occlusions. Use the Silverthorn master at unit scale. It measures 80 cm from pommel to point and 51.8 cm across the bow. Keep the swept pistol grip beneath the stock, the carved ivory tail above the wrist and the long blade projecting forward. Fit the glove to the grip and check the guard from below. Retire the brown proxy from new shots."},
+      "collar": {"value": "high-standing", "guide": "Compare the coat with 03 Wulfric Lucifer.png. Trace its tall, stiff black collar rising beside the jaw to the nape. Separate the upturned edge from the lower capelet. A low neckline or soft scarf rolls require repair. Name any occluder."},
       "wardrobe": {"value": "intact", "guide": "Show the fitted black coat with a finished capelet and clean lower hem. Remove shredded tiers."},
       "eyes": {"value": "red", "guide": "Paint the visible iris deep red around a dark pupil. Keep the small catchlight and brim shadow. Leave closed eyes closed."},
       "scars": {"value": "right-brow-x", "guide": "Place the crossed scar above his anatomical right brow. Match the shorter cuts below that eye and down the cheek to the portrait. Keep scars under the brim where it covers them."},
@@ -12,6 +14,7 @@
     }
   },
   "Ru": {
+    "height_inches": 66,
     "references": ["Art/Sources/Ru.jpeg", "Art/Characters/02 Zoruma Ru Vaelor.png", "Art/Characters/Ru earrings.png", "Art/Models/Rigid/Turnaround.png"],
     "traits": {
       "wardrobe": {"value": "intact", "guide": "Keep the teal fabric and colored trim intact. Distinguish intentional scarf fringe from tears."},
@@ -25,6 +28,7 @@
     }
   },
   "Aethelgard": {
+    "height_inches": 67,
     "references": ["Art/Sources/Aethelgard.jpeg", "Art/Characters/01 Aethelgard Vaelor.png", "Art/Models/Rigid/Costumes.png"],
     "traits": {
       "wardrobe": {"value": "intact", "guide": "Use an intact woodland green cloak with a neat stitched border. Separate the deliberately torn red banner from the hem."},
@@ -36,6 +40,7 @@
     }
   },
   "Regnor": {
+    "height_inches": 76,
     "references": ["Art/Sources/Regnor.jpeg", "Art/Characters/04 Regnor Toebor.png", "Art/Models/Regnor/Hand and eye.png", "Art/Models/Regnor/front.png", "Art/Models/Regnor/oblique.png", "Art/Models/Regnor/rear.png", "Art/Models/Regnor/stowed.png"],
     "traits": {
       "wardrobe": {"value": "intact", "guide": "Match the ivory wool hooded cloak on Regnor’s updated sheet. Show intact cloth, sewn hems and navy trim. The lowered hood folds to a soft point behind his neck. The hand-and-eye clasp fastens at the front throat. The cape hangs behind his arms and stays separate from the mail sleeves and bracers."},
@@ -49,15 +54,17 @@
     }
   },
   "Garrik": {
+    "height_inches": 52,
     "references": ["Art/Sources/Garrik.jpeg", "Art/Characters/05 Garrik Ormund.png", "Art/Models/Rigid/Mounts.png"],
     "traits": {
       "wardrobe": {"value": "intact", "guide": "Keep the deep blue travel cloak and work clothes well maintained. Preserve the strap badge."},
       "face": {"value": "broad-dwarf", "guide": "Match the broad nose, thick brows, warm olive skin and compact, stocky proportions."},
-      "hair": {"value": "black-curls", "guide": "Restore the swept black waves and full compact curly beard. Keep the curls distinct from the indigo cowl."},
+      "hair": {"value": "swept-black-waves", "guide": "Follow Garrik.jpeg and the character sheet. Broad black waves sweep back behind the ears to the nape. Keep the full compact beard close to the jaw with downward locks, a slight bend at the ends and a distinct moustache. Reject tight coils, ringlets and a rounded crop. Trace the beard separately from the indigo cowl. Check the small gold-toned beads and short links on the outer beard locks against Garrik.jpeg. Record when beard, cowl or viewing angle hides them. Keep the larger strap cog separate."},
       "cog": {"value": "right-ten-six", "guide": "Place the brass cog on his anatomical right strap. Match ten teeth, six spokes and a central hub. Check the separate book emblem independently."}
     }
   },
   "Krustus": {
+    "height_inches": 68,
     "references": ["Art/Sources/Krustus.jpeg", "Art/Characters/06 Krustus Krandle.png", "Art/Models/Hat of Vermin/Reference.png"],
     "traits": {
       "wardrobe": {"value": "patched", "guide": "Drape one heavy rust-red wool mantle in broad folds. Keep the sewn edge intact except for a frayed trailing corner near a small stitched patch. Show a worn cuff, a nick in the belted brown tunic hem and a patched knee where visible. Keep folds and trouser seams continuous."},

@@ -5,6 +5,13 @@
 !/Issue guide.md
 !/Templates/
 !/Templates/Story.md
+!/Templates/Writers/
+!/Templates/Writers/README.md
+!/Templates/Writers/Source.md
+!/Templates/Writers/Transcript.md
+!/Templates/Writers/Reader.md
+!/Templates/Writers/Judge.md
+!/Templates/Writers/Synthesis.md
 !/Templates/panels.tsv
 !/Issues/
 !/Issues/[0-9][0-9][0-9]/
@@ -45,6 +52,7 @@
 !/Campaign/Direction.md
 !/Campaign/style.json
 !/Campaign/hat_sheet.py
+!/Campaign/pose_brief.py
 !/Campaign/rules/
 !/Campaign/rules/*.py
 !/Campaign/tests/
