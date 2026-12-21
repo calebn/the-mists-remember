@@ -45,6 +45,8 @@ This repository contains selected releases and reusable production materials. Ke
 
 ## Production setup
 
+Start any agent with [AGENTS.md](AGENTS.md). The links in `.agents/skills/` point to the pinned workflow and the series reviewers.
+
 See the [project layout](Studio/Project%20layout.md) for source images, generated files, and the files each stage needs. Initialize the shared tools with `git submodule update --init Studio`. Run `./comic files` to check a public checkout or `./comic files --production` to include restored assets.
 
 The [published issue](Issues/001/) contains 12 pages. The working reference is the 14-page third edition. Its draft closing state and incomplete release review remain separate from publication approval.
