@@ -1,5 +1,9 @@
 # The Mists Remember
 
+## Agent setup
+
+Follow the [shared instructions for any agent](Studio/AGENTS.md#using-any-agent). If your tool cannot load skills by name, open the linked files directly. The [production settings](Campaign/production.json) list required comic skills. Run `./comic files` from this directory to check their links. Keep the separate personal transcript workflow private.
+
 ## Choose the workflow
 
 - **Recording, transcript or recap** — Use `$dnd-session-transcript` from `~/.agents/skills/dnd-session-transcript/SKILL.md`. Read its private `campaign.md` for the roster, voice references and publishing destinations. Use the ShareCut checkout’s `.agents/skills/` for speaker attribution and transcript refinement. Record all eight stages in the session’s private `workflow-status.md`. If the personal skill is missing, restore it from the private agents repository. Keep the transcript skill and its campaign settings outside this public checkout.
