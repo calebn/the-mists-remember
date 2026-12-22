@@ -2,11 +2,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import proof_state
 from check_issue import ROOT, check
 from continuity_review import proof_hash
 from identity import receipt
+from layout_review import legacy_digest, read_index
 from panel_review import run
 from PIL import Image
 from scene_review import ART, BOARD, create, fingerprint, gather, index, sha
@@ -24,12 +26,33 @@ class IssueTest(unittest.TestCase):
         self.header = (ROOT / "Templates/panels.tsv").read_text()
         self.row = "S02-001\t1\t1\t2\t01:12\tDM\tArrival\tScarf\t\tflat\tnone\n"
         (self.issue / "Pages").mkdir()
-        (self.issue / "Pages/01.png").touch()
+        Image.new("RGB", (1280, 500)).save(self.issue / "Pages/01.png")
 
         self.index.write_text(self.header + self.row)
         self.scene = self.issue / "Scenes/arrival"
         self.ref = self.issue / "street.png"
         Image.new("RGB", (1280, 500)).save(self.ref)
+        self.layout = self.issue / "Layout review.json"
+        create(
+            self.layout,
+            {
+                "pages": {
+                    "01": {
+                        "size": [1280, 500],
+                        "proof": "Pages/01.png",
+                        "style": "traditional",
+                        "panels": [
+                            {
+                                "id": "S02-001",
+                                "source": "street.png",
+                                "box": [0, 0, 1280, 500],
+                                "fit": "exact",
+                            }
+                        ],
+                    }
+                }
+            },
+        )
         create(
             self.scene / "plan.json",
             {
@@ -245,6 +268,22 @@ class IssueTest(unittest.TestCase):
     def test_flat(self):
         self.index.write_text(self.header + self.row)
         self.assertIn("1 flat", check(self.issue))
+
+    def test_layout_manifest_is_required(self):
+        self.layout.unlink()
+        with self.assertRaisesRegex(ValueError, "Missing required Layout review.json"):
+            check(self.issue)
+
+    def test_migration_is_frozen_to_signed_proofs_and_layout(self):
+        digest = legacy_digest(self.issue, read_index(self.index))
+        self.layout.unlink()
+        with patch("check_issue.LAYOUT_MIGRATION", {self.issue.resolve(): digest}):
+            self.assertIn("1 flat", check(self.issue))
+            (self.issue / "reader-layout.json").write_text("[[[500]]]")
+            with self.assertRaisesRegex(
+                ValueError, "Missing required Layout review.json"
+            ):
+                check(self.issue)
 
     def test_duplicate(self):
         self.index.write_text(self.header + self.row * 2)

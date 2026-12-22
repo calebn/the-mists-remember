@@ -57,6 +57,30 @@ class DetailTests(unittest.TestCase):
             self.detail["box"] = box
         self.plan.write_text(json.dumps({self.label: self.detail}))
 
+    def test_held_sunrise_uses_the_same_version_for_the_shot_and_guide(self):
+        staging = campaign_rules.staging
+        details = campaign_rules.details
+        shot = {
+            "cast": {"Wulfric": {"pendant": "held"}},
+            "sunrise_bearer": "Wulfric",
+            "props": [{"owner": "Wulfric", "name": "Sunrise", "bone": "Hand.R",
+                       "position": [0, 0.1, 0], "rotation_euler_degrees": [0, 0, 90]}],
+        }
+        job = {"shot": shot, "who": "Wulfric"}
+        legacy = staging.shot_inputs("held", shot, g.MODELS, sha)
+        self.assertNotIn("held_sunrise.py", legacy)
+        self.assertEqual(details.renderer(job), "costume_render.py")
+        shot["sunrise_mount"] = "hand-v2"
+        inputs = staging.shot_inputs("held", shot, g.MODELS, sha)
+        stamp = staging.render_inputs(shot, inputs, g.MODELS, sha, False, self.shot)
+        self.assertEqual(details.renderer(job), "held_sunrise.py")
+        _, refs = details.projection(False, "Wulfric", shot, {}, g.MODELS, sha)
+        self.assertEqual(stamp["sunrise_mount"], refs["held_sunrise.py"])
+        self.assertEqual(refs["held_sunrise.py"], sha(g.MODELS / "held_sunrise.py"))
+        shot["props"][0]["bone"] = "Chest"
+        with self.assertRaisesRegex(ValueError, "right hand"):
+            staging.shot_inputs("held", shot, g.MODELS, sha)
+
     def test_missing_character(self):
         self.plan.write_text("{}")
         with self.assertRaisesRegex(ValueError, "Unstaged"):
@@ -91,6 +115,39 @@ class DetailTests(unittest.TestCase):
             }
         self.assertEqual(updated[self.label], repainted[self.label])
         self.assertNotEqual(updated["S02-001-Regnor"], repainted["S02-001-Regnor"])
+
+    def test_horn_model_changes_only_ru_projection(self):
+        shot = g.load(self.shot)
+        shot["cast"]["Regnor"] = {"shield_model": SHIELD_MODEL}
+        self.shot.write_text(json.dumps(shot))
+        self.plan.write_text(json.dumps(g.requirements(self.issue, self.rows)))
+        original = {label: folder for label, _, _, folder, _ in g.entries(self.issue, self.rows)}
+        shot["cast"]["Ru"]["horn_model"] = "upturn-v2"
+        self.shot.write_text(json.dumps(shot))
+        updated = {label: folder for label, _, _, folder, _ in g.entries(self.issue, self.rows)}
+        self.assertNotEqual(original[self.label], updated[self.label])
+        self.assertEqual(original["S02-001-Regnor"], updated["S02-001-Regnor"])
+        rules = campaign_rules.details
+        self.assertEqual(rules.renderer({"who": "Ru", "shot": shot}), "ru_horn_render.py")
+        self.assertEqual(rules.renderer({"who": "Regnor", "shot": shot}), "shield_model.py")
+        staging = campaign_rules.staging
+        inputs = staging.shot_inputs("S02-001", shot, g.MODELS, sha)
+        expected = staging.render_inputs(shot, inputs, g.MODELS, sha, False, self.shot)
+        self.assertEqual(expected["horn_model"], {name: sha(g.MODELS / name) for name in staging.HORN_SOURCES})
+        self.assertEqual(expected["fittings"], sha(g.MODELS / "Rigid/Fittings.blend"))
+        del shot["cast"]["Ru"]["horn_model"]
+        self.shot.write_text(json.dumps(shot))
+        restored = {label: folder for label, _, _, folder, _ in g.entries(self.issue, self.rows)}
+        self.assertEqual(original, restored)
+        legacy = staging.shot_inputs("S02-001", shot, g.MODELS, sha)
+        self.assertNotIn("horn_model", staging.render_inputs(shot, legacy, g.MODELS, sha, False, self.shot))
+        self.assertEqual(rules.renderer({"who": "Ru", "shot": shot}), "costume_render.py")
+
+    def test_unknown_horn_model_and_wrong_owner(self):
+        staging = campaign_rules.staging
+        for cast in ({"Ru": {"horn_model": "incorrect"}}, {"Garrik": {"horn_model": "upturn-v2"}}):
+            with self.assertRaises(ValueError):
+                staging.shot_inputs("S02-001", {"cast": cast}, g.MODELS, sha)
 
     def test_no_silent_pose_override(self):
         self.detail.update(pose={"yaw": 22, "head": [5, 0, 0]})

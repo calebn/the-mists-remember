@@ -1,4 +1,5 @@
-from .costume import DETAILS, SHIELD_SOURCES, check_cast as check_cast
+from .costume import DETAILS, SHIELD_SOURCES, held_sunrise, check_cast as check_cast
+from .staging import HORN_SOURCES, upturned_horns
 
 OWNERS = {
     **DETAILS,
@@ -21,6 +22,10 @@ def archive_pose(pose, change):
 
 
 def renderer(job):
+    if job["who"] == "Wulfric" and held_sunrise(job["shot"]):
+        return "held_sunrise.py"
+    if job["who"] == "Ru" and upturned_horns(job["shot"]["cast"]):
+        return "ru_horn_render.py"
     if job["who"] == "Regnor" and job["shot"]["cast"]["Regnor"].get("shield_model"):
         return "shield_model.py"
     return "costume_render.py"
@@ -47,6 +52,8 @@ def costume_pass(archived, owner, shot=None):
 
 def projection(archived, owner, shot, files, models_dir, sha):
     refs = files
+    if owner == "Wulfric" and held_sunrise(shot):
+        refs = refs | {"held_sunrise.py": sha(models_dir / "held_sunrise.py")}
     if costume_pass(archived, owner, shot):
         refs = {
             **files,
@@ -58,10 +65,16 @@ def projection(archived, owner, shot, files, models_dir, sha):
     if owner == "Regnor" and shot["cast"][owner].get("shield_model"):
         refs = refs | {name: sha(models_dir / name) for name in SHIELD_SOURCES}
     detail_shot = shot
-    if owner != "Regnor" and "shield_model" in shot["cast"].get("Regnor", {}):
-        cast = {**shot["cast"], "Regnor": dict(shot["cast"]["Regnor"])}
-        cast["Regnor"].pop("shield_model")
+    if owner == "Ru" and upturned_horns(shot["cast"]):
+        refs = refs | {name: sha(models_dir / name) for name in (*HORN_SOURCES, "ru_horn_render.py")}
+    if owner != "Ru" and upturned_horns(shot["cast"]):
+        cast = {**shot["cast"], "Ru": dict(shot["cast"]["Ru"])}
+        cast["Ru"].pop("horn_model")
         detail_shot = {**shot, "cast": cast}
+    if owner != "Regnor" and "shield_model" in shot["cast"].get("Regnor", {}):
+        cast = {**detail_shot["cast"], "Regnor": dict(detail_shot["cast"]["Regnor"])}
+        cast["Regnor"].pop("shield_model")
+        detail_shot = {**detail_shot, "cast": cast}
     return detail_shot, refs
 
 
