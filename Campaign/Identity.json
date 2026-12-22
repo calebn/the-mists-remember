@@ -5,7 +5,7 @@
     "traits": {
       "silverthorn": {"value": "silver-ivory-lunar", "guide": "Where Silverthorn is visible, use cool silver with ivory, midnight-blue enamel and small gold lunar inlays. Keep the pointed silver silhouette visible when the framing allows. Compare the front and rear character studies and the unlettered ledge close-up. Preserve occlusions. Use the Silverthorn master at unit scale. It measures 80 cm from pommel to point and 51.8 cm across the bow. Keep the swept pistol grip beneath the stock, the carved ivory tail above the wrist and the long blade projecting forward. Fit the glove to the grip and check the guard from below. Retire the brown proxy from new shots."},
       "collar": {"value": "high-standing", "guide": "Compare the coat with 03 Wulfric Lucifer.png. Trace its tall, stiff black collar rising beside the jaw to the nape. Separate the upturned edge from the lower capelet. A low neckline or soft scarf rolls require repair. Name any occluder."},
-      "wardrobe": {"value": "intact", "guide": "Show the fitted black coat with a finished capelet and clean lower hem. Remove shredded tiers."},
+      "wardrobe": {"value": "intact", "guide": "Show the fitted black coat with a finished capelet and clean lower hem. Match the sheet’s overlapping cloth folds below the stiff collar. Follow their weight over the moving sleeve. Reject a smooth shoulder shell or shredded tiers. Compare the next visible angle at phone size."},
       "eyes": {"value": "red", "guide": "Paint the visible iris deep red around a dark pupil. Keep the small catchlight and brim shadow. Leave closed eyes closed."},
       "scars": {"value": "right-brow-x", "guide": "Place the crossed scar above his anatomical right brow. Match the shorter cuts below that eye and down the cheek to the portrait. Keep scars under the brim where it covers them."},
       "face": {"value": "charcoal-elf", "guide": "Keep the charcoal complexion, older angular cheekbones, clean jaw and long pointed ears. Let light affect the highlights without changing the base skin tone."},
@@ -15,13 +15,13 @@
   },
   "Ru": {
     "height_inches": 66,
-    "references": ["Art/Sources/Ru.jpeg", "Art/Characters/02 Zoruma Ru Vaelor.png", "Art/Characters/Ru earrings.png", "Art/Models/Rigid/Turnaround.png"],
+    "references": ["Art/Sources/Ru.jpeg", "Art/Characters/02 Zoruma Ru Vaelor.png", "Art/Characters/Ru earrings.png", "Art/Models/Rigid/Ru upturn v2/Turnaround.png"],
     "traits": {
       "wardrobe": {"value": "intact", "guide": "Keep the teal fabric and colored trim intact. Distinguish intentional scarf fringe from tears."},
       "eyes": {"value": "amber", "guide": "Keep the irises warm amber under the upper lids. Preserve a dark pupil and a small reflected highlight."},
       "face": {"value": "periwinkle", "guide": "Restore the blue-violet skin, swept pointed ears and arched brows. Compare her cheekbones with her sister's."},
       "hair": {"value": "garnet-braid", "guide": "Keep the dark red braid behind the head with loose curls near the face. Separate the braid from the scarf."},
-      "horns": {"value": "paired-back-sweep", "guide": "Follow the matching view on the approved turnaround. Trace two ridged arcs back and down behind the ears. Remove extra tips. Allow the far horn to disappear in profile."},
+      "horns": {"value": "paired-back-sweep", "guide": "Trace each ridged horn from its thick root. It sweeps back, dips, then tapers to an upturned point. Compare the tip with Ru.jpeg and the matching camera on the upturned horn study. Reject a downward hook. Name any overlap or foreshortening that hides the rise. A profile can hide the far horn."},
       "bands": {"value": "three-per-horn", "guide": "Use three gold bands per horn at the approved spacing. Remove extra rings, retaining the darker natural ridges. Count only the exposed portion."},
       "earrings": {"value": "two-coins-red-drop", "guide": "Use the earring study. Put two separate gold coin drops at the lobe, the larger lower toward the cheek, and a small red drop toward the tip."},
       "scarf": {"value": "crimson-gold", "guide": "Match the patterned crimson cloth, gold border and fringe. Track the single scarf through the scene. Remove the neck wrap while the scarf is loose."}
@@ -68,8 +68,8 @@
     "references": ["Art/Sources/Krustus.jpeg", "Art/Characters/06 Krustus Krandle.png", "Art/Models/Hat of Vermin/Reference.png"],
     "traits": {
       "wardrobe": {"value": "patched", "guide": "Drape one heavy rust-red wool mantle in broad folds. Keep the sewn edge intact except for a frayed trailing corner near a small stitched patch. Show a worn cuff, a nick in the belted brown tunic hem and a patched knee where visible. Keep folds and trouser seams continuous."},
-      "face": {"value": "weathered-elder", "guide": "Keep the ruddy weathered cheeks, creases around the eyes and prominent nose of the portrait."},
-      "hair": {"value": "silver-beard", "guide": "Match the unruly gray-white hair and long full beard to the study. Preserve the moustache over the upper lip."},
+      "face": {"value": "weathered-elder", "guide": "Keep the weathered cheeks and eye creases. Match the profile study’s broad, freckled ruddy nose. The fleshy nostril wing sits behind a large rounded tip with a curved underside. Reject a narrow point."},
+      "hair": {"value": "silver-beard", "guide": "Krustus has a full head of unruly silver-gray hair. With the hat off, draw hair continuously across the crown, temples and back to the nape. No bald patch or shaved scalp. His wiry silver-gray beard is wider than it is long. Keep fullness high on both cheeks. The overall mass rounds under the chin, with uneven, unbrushed tufts and stray fine hairs breaking the edges. Reject an evenly clipped outline, tidy curls or a combed finish. Separate the moustache over the upper lip. Reject a pointed tip or a beard trailing down the chest, even in an older model."},
       "hat": {"value": "right-knot", "guide": "Keep one barred feather, berries, curved tooth and tree charm together above his right temple. Follow the knot as the hat turns. Show the open underside for the rat."},
       "crest": {"value": "stone-three-point-star", "guide": "The flat round stone is a separate hand-held prop. Never wear it as a pendant or chest ornament. Engrave a three-pointed star on the exposed face. Keep the small tree on the hat charm."}
     }
@@ -81,5 +81,13 @@
       "lights": {"value": "four-horizontal", "guide": "Keep four ivory-gold panes in one horizontal strip on the front. Preserve the angle of the shell."},
       "legs": {"value": "five", "guide": "Trace five independent legs against the matching pose. Remove stray feet and restore missing visible limbs. Account for feet behind the shell or another leg before repainting."}
     }
-  }
+  },
+  "ReelCap1": {"height_inches": 73, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "teal-cap", "guide": "Short light hair, teal cap and doublet, brown cape, breeches and boots."}}},
+  "ReelHem1": {"height_inches": 66, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "burnt-orange-skirt", "guide": "Dark pinned hair, long burnt orange dress with light hem and belt."}}},
+  "ReelCap2": {"height_inches": 73, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "teal-cap", "guide": "Short light hair, teal cap and doublet, brown cape, breeches and boots."}}},
+  "ReelHem2": {"height_inches": 66, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "slate-blue-skirt", "guide": "Dark pinned hair, long slate blue dress with light hem and belt."}}},
+  "ReelCap3": {"height_inches": 73, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "teal-cap", "guide": "Short light hair, teal cap and doublet, brown cape, breeches and boots."}}},
+  "ReelHem3": {"height_inches": 66, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "leaf-green-skirt", "guide": "Dark pinned hair, long leaf green dress with light hem and belt."}}},
+  "ReelCap4": {"height_inches": 73, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "teal-cap", "guide": "Short light hair, teal cap and doublet, brown cape, breeches and boots."}}},
+  "ReelHem4": {"height_inches": 66, "references": ["Art/Models/Highharvestide/Side.png", "Art/Models/Highharvestide/Reverse.png", "Art/Models/Highharvestide/Turn.png", "Art/Models/Highharvestide/Scale.png"], "traits": {"costume": {"value": "wine-red-skirt", "guide": "Dark pinned hair, long wine red dress with light hem and belt."}}}
 }

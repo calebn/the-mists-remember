@@ -42,6 +42,12 @@ class AtlasParser(HTMLParser):
 
 
 class IdentityCardsTest(unittest.TestCase):
+    def test_ru_uses_upturned_horn_study(self):
+        ru = identity.registry()["Ru"]
+        self.assertIn("Art/Models/Rigid/Ru upturn v2/Turnaround.png", ru["references"])
+        self.assertNotIn("Art/Models/Rigid/Turnaround.png", ru["references"])
+        self.assertIn("upturned", ru["traits"]["horns"]["guide"])
+
     def test_generated_atlas_tracks_registry_traits_art_and_anchors(self):
         output = scene_review.ROOT / "Art/Characters/Identity.html"
         generated = output.read_text(encoding="utf-8")
@@ -55,7 +61,9 @@ class IdentityCardsTest(unittest.TestCase):
         expected_names = list(records)
         self.assertEqual(parsed.section_ids, expected_names)
         self.assertEqual(parsed.index_links, expected_names)
-        self.assertEqual(len(parsed.section_ids), 7)
+        party = {"Wulfric", "Ru", "Aethelgard", "Regnor", "Garrik", "Krustus", "VI"}
+        dancers = {f"Reel{role}{pair}" for pair in range(1, 5) for role in ("Cap", "Hem")}
+        self.assertTrue((party | dancers).issubset(parsed.section_ids))
 
         linked_images = {unquote(url) for url in parsed.image_sources}
         linked_full_size = {unquote(url) for url in parsed.full_size_links}

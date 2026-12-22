@@ -90,3 +90,25 @@ def check_keepsakes(shot):
             raise ValueError("The light needs a visible Sunrise Medallion")
         if label == "Wolf's Tooth":
             raise ValueError("Use Wulfric’s fitted keepsake only")
+
+
+def held_sunrise(shot):
+    if "sunrise_mount" not in shot:
+        return None
+    props = [p for p in shot.get("props", []) if p["name"] == "Sunrise"]
+    if (
+        shot["sunrise_mount"] != "hand-v2"
+        or shot.get("sunrise_bearer") != "Wulfric"
+        or shot["cast"].get("Wulfric", {}).get("pendant") != "held"
+        or len(props) != 1
+        or props[0].get("owner") != "Wulfric"
+        or props[0].get("bone") != "Hand.R"
+    ):
+        raise ValueError("Use one held Sunrise on Wulfric’s right hand")
+    for field in ("position", "rotation_euler_degrees"):
+        values = props[0].get(field)
+        if not isinstance(values, list) or len(values) != 3 or any(
+            type(value) not in (int, float) or not math.isfinite(value) for value in values
+        ):
+            raise ValueError(f"Check the Sunrise hand transform {field}")
+    return props[0]

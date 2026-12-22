@@ -172,6 +172,12 @@ class SceneTest(unittest.TestCase):
                 art(image)
             data.update(art_cast=["Ru"], reviewer="Proof reader",
                         cast_evidence="Only Ru at the door.")
+            report.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "face_likeness"):
+                art(image)
+            data["face_likeness"]["Ru"] = dict(
+                status="pass", reference="Ru portrait", evidence="Arched brows and tapered chin match."
+            )
             data["hair_makeup"]["Ru"] = dict(
                 status="pass", reference="Ru portrait", evidence="Part visible over brow."
             )

@@ -51,12 +51,23 @@ def write_reports(issue, key, observations, issues=None):
             report["environment"] = "The gate remains closed."
         if role == "identity":
             report["identity"] = observations
-            for field in ("hair_makeup", "wardrobe"):
+            for field in ("face_likeness", "hair_makeup", "wardrobe"):
                 report[field] = {
                     actor: dict(status="pass", reference="Portrait under the hat",
                                 evidence="Tight iris crop hides the rest.")
                     for actor in packet["art_cast"]
                 }
+            for actor in {"Wulfric", "Krustus"}.intersection(packet["art_cast"]):
+                report["wardrobe"][actor].update(
+                    hat_state="Portrait default carried from the gate.",
+                    brim_to_brow="Iris crop excludes the brow.",
+                    brim_to_ear="Both ears outside frame.",
+                )
+            if "Wulfric" in packet["art_cast"]:
+                report["wardrobe"]["Wulfric"].update(
+                    capelet_drape="Iris crop excludes the shoulder.",
+                    capelet_phone="Only the eye appears on the phone page.",
+                )
         if role in packet["art_reviews"] and role != "identity":
             report["image_deslop"] = dict(
                 status="pass", evidence="Lamp stands clear of gate.",
@@ -108,7 +119,7 @@ class RoundTest(unittest.TestCase):
 
     def test_each_department_is_required_before_judgment(self):
         base = write_reports(self.issue, self.key, {})
-        for role, field in (("identity", "hair_makeup"), ("identity", "wardrobe"),
+        for role, field in (("identity", "face_likeness"), ("identity", "hair_makeup"), ("identity", "wardrobe"),
                             ("staging", "image_deslop")):
             path = base / f"{role}.json"
             original = path.read_text()
@@ -120,6 +131,41 @@ class RoundTest(unittest.TestCase):
             path.write_text(original)
         self.assertIn("$image-deslop", review_rules.art_tasks({"direction": {}})["director"])
 
+    def test_hat_evidence_follows_the_last_action(self):
+        for actor, state, brow, ear in (
+            ("Krustus", "Held inverted since the rat emerged.",
+             "Bare brow, hat in hand.", "Both ears clear of the held brim."),
+            ("Wulfric", "Still tipped back after his salute.",
+             "Forehead exposed.", "Rear edge close above ear."),
+        ):
+            note = dict(status="pass", reference="Previous cut", evidence=state,
+                        hat_state=state, brim_to_brow=brow, brim_to_ear=ear)
+            if actor == "Wulfric":
+                note.update(capelet_drape="Fold overlaps sleeve below collar.",
+                            capelet_phone="Same double edge in both phone views.")
+            report = dict(role="identity", wardrobe={actor: note},
+                          hair_makeup={actor: dict(note)})
+            review_rules.check_art(report, [actor], rounds.check_fields)
+            for key in ("hat_state", "brim_to_brow", "brim_to_ear"):
+                value = note.pop(key)
+                with self.assertRaisesRegex(ValueError, key):
+                    review_rules.check_art(report, [actor], rounds.check_fields)
+                note[key] = value
+
+    def test_collar_and_hat_alone_do_not_clear_wulfrics_capelet(self):
+        note = dict(status="pass", reference="Wulfric sheet", evidence="High collar at jaw.",
+                    hat_state="Worn as before.", brim_to_brow="Clears brow.",
+                    brim_to_ear="Above ear.", capelet_drape="Fold overlaps sleeve.",
+                    capelet_phone="Both views show the folded edge.")
+        report = dict(role="identity", wardrobe={"Wulfric": note},
+                      hair_makeup={"Wulfric": dict(note)})
+        for key in ("capelet_drape", "capelet_phone"):
+            self.assertIn(key, review_rules.art_tasks({})["identity"])
+            value = note.pop(key)
+            with self.assertRaisesRegex(ValueError, key):
+                review_rules.check_art(report, ["Wulfric"], rounds.check_fields)
+            note[key] = value
+
     def test_appearance_needs_the_right_cast_and_specific_evidence(self):
         report = {"role": "identity", "hair_makeup": {}, "wardrobe": {}}
         for field in ("hair_makeup", "wardrobe"):
@@ -130,6 +176,38 @@ class RoundTest(unittest.TestCase):
                 review_rules.check_art(report, {"Ru": {}}, rounds.check_fields)
             report[field]["Ru"]["evidence"] = "Shadow covers her left ear."
         review_rules.check_art(report, {"Ru": {}}, rounds.check_fields)
+
+    def test_face_mismatch_routes_to_generation_even_with_clean_hair_and_wardrobe(self):
+        index = self.issue / "panels.tsv"
+        index.write_text(index.read_text().replace("none", "Wulfric"))
+        traits = self.run_action("start")["profiles"]["Wulfric"]["traits"]
+        observations = {"Wulfric": {trait: {"observed": "hidden", "evidence": "Extreme close crop."} for trait in traits}}
+        base = write_reports(self.issue, self.key, observations)
+        path = base / "identity.json"
+        report = load(path)
+        report["face_likeness"]["Wulfric"].update(
+            status="revise", evidence="The jaw is rounder than in the portrait.",
+            repair="Restore angular jaw.", preserve="Keep the hat.", retest="Compare the profile."
+        )
+        path.write_text(json.dumps(report))
+        verdict(self.issue, self.key)
+        result = self.run_action("check")
+        self.assertEqual(result["next"], "generate")
+        self.assertEqual(result["actions"][0]["department"], "face_likeness Wulfric")
+        create(base.parent / "repair-progress.json", {
+            "defects": ["jaw"],
+            "attempts": [
+                {"attempt": str(n), "technique": "portrait", "targets": ["jaw"],
+                 "comparison": {"jaw": "unchanged"}, "new_defects": [],
+                 "evidence": "The jaw still reads round in profile."}
+                for n in range(3)
+            ],
+        })
+        stalled = self.run_action("check")
+        self.assertEqual(stalled["repair_progress"]["next"], "investigate")
+        self.assertEqual(stalled["next"], "generate")
+        with self.assertRaisesRegex(ValueError, "Restore angular jaw"):
+            self.run_action("accept")
 
     def test_open_finish_blocks_acceptance_even_with_empty_judge_ballot(self):
         base = write_reports(self.issue, self.key, {})

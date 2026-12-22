@@ -21,6 +21,16 @@ After the blind census, read the silhouette at publication size. At native resol
 
 Classify each expected article as visible, obscured with cause, off body with source, or unexplained. Flag invented duplicates and borrowed details from another character. Distinguish design wear from new damage. For Wulfric, check the standing collar separately from the coat and capelet at both native and reading size. Identify where its upper edge meets the jaw or nape and what separates the two layers. Record any occlusion. For Krustus, follow the hat knot over his right temple as he turns. Check the mantle’s broad wool folds and mostly sewn edge. Preserve the frayed trailing corner by the patch. Repeated sawtooth cuts along every fold need a local hem repair.
 
+### Cloak construction through the cut
+
+At blocking, clean ink and on the 400 px page, compare the garment with the approved sheet from the closest angle. Trace the attachment, folds, overlap, hem and sleeve exit. Check the previous and next visible views. Account for motion, perspective and scripted adjustments. Record which features are hidden and why. A matching color, collar or clear arm alone cannot establish the garment’s shape.
+
+For Wulfric record `capelet_drape` with the sheet comparison and visible evidence of weight, overlapping cloth and sleeve clearance below the stiff collar. Keep the sewn edges intact. Record `capelet_phone` with the silhouette and continuity across the cut on the actual page. Return a smooth armor-like dome, fused sleeve, or unexplained loss of layers for revision. If the shoulder is hidden, name the obstruction at each size and defer that detail to its next visible angle.
+
+### Hat position through the cut
+
+At blocking, clean ink and phone size, record `hat_state` with the last establishing action or the default reference. Compare `brim_to_brow` (pitch, visible forehead and shadow) and `brim_to_ear` (side clearance at the temple and ear) in head space. Allow for camera elevation and head tilt. Use the portrait fit only when no scripted change is in effect. A push back, tilt, removal, handoff or other adjustment persists across cuts, crops and scene changes until another action changes it. Compare with that established position, including the first visible frame after an occlusion. Never automatically reseat a hat. If off, record the holder or location and why both landmarks are inapplicable. If obscured, describe what blocks each view. Check hand contact during adjustment and hair clearance after replacement.
+
 ## Review a supplied crop
 
 For a screenshot or partial study, give an advisory verdict on visible details now. Identify the limits of the crop. Defer naturally hidden details to the next clear view. If the shot must show a detail and it is unreadable in the full proof, request a revision. If the proof or required reference is missing, leave production sign-off pending. Never promote a crop verdict to approval.

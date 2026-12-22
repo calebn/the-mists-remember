@@ -1,7 +1,7 @@
 {
   "agent_skills": ["campaign-comic", "hair-makeup", "wardrobe", "image-deslop"],
-  "edition": "Issues/001 - Five Hours Left/Edition 3",
-  "proof_page": "09",
+  "edition": "Issues/001 - Five Hours Left/Edition 5",
+  "proof_page": "01",
   "storage": {
     "bucket": "mists-remember-production",
     "region": "sfo3",
@@ -16,6 +16,10 @@
   "archives": {
     "Issues/001 - Five Hours Left": "unreviewed",
     "Issues/001 - Five Hours Left/Edition 2": "proofs"
+  },
+  "layout_review_migration": {
+    "Issues/001 - Five Hours Left/Edition 2": "258582311f3f55b84cb995fe2b2e64b7651542d7a3447cb13320354c9b7b7dd7",
+    "Issues/001 - Five Hours Left/Edition 5": "d156fda4be232c218376554f388568aa7552e95e1d5913745b01d6ffd14bd709"
   },
   "examples": [
     "Examples/Gate"

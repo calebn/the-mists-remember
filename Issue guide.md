@@ -2,6 +2,11 @@
 
 [Story template](Templates/Story.md) · [Panel index template](Templates/panels.tsv) · [Five Hours Left](Issues/001/)
 
+
+## Page composition
+
+Use the [shared page layout review](Studio/Skills/campaign-comic/references/proof.md#review-the-page-layout) before inking and after lettering. Give a page-specific story reason for deliberate empty space and for unconventional arrangements. Check the unlettered page, the lettered page and the isolated frames. After a crop, count every scripted object again and trace the speakers in reading order. A balloon crossing a gutter must preserve the timing of each adjacent panel. Keep the source artwork intact.
+
 ## Story pass
 
 Start the [script bake-off](Templates/Writers/README.md) here. Check the source boundary and reconstruct encounters before issuing both briefs. Apply the following story checks to both versions and repeat them on the synthesis. Keep the [decision record](Templates/Story.md#script-bake-off) private.
@@ -194,22 +199,24 @@ For a repeated problem, add one line to the existing private review record. The 
 
 ### Character appearance
 
-Before painting, prepare a [Hair and Makeup](Campaign/skills/hair-makeup/SKILL.md) look card and a [Wardrobe](Campaign/skills/wardrobe/SKILL.md) inventory for each character. Keep them with private production notes. Derive them from approved references and the Script Supervisor’s scene state. Record changes once in the existing character state. Give the artist the visible details for this shot. A proposed study needs approval before it can set a new baseline.
+Before painting, prepare a [Hair and Makeup](Campaign/skills/hair-makeup/SKILL.md) look card and a [Wardrobe](Campaign/skills/wardrobe/SKILL.md) inventory for each character. Keep them with private production notes. Derive them from approved references and the Script Supervisor’s scene state. Record changes once in the existing character state. Give the artist the canonical portrait first, followed by approved appearance studies and the visible details for this shot. Use neutral pose cues when the posed model is off-model in face, hair or costume. Preserve the reviewed camera and contacts. A proposed study needs approval before it can set a new baseline.
+
+Check [cloak construction](Campaign/skills/wardrobe/SKILL.md#cloak-construction-through-the-cut) separately from collar height and pose. Compare visible layers with the character sheet and both cuts at full and phone size. Recheck the neighboring silhouette on the recomposed page after a local repair.
 
 ### Mandatory art reviews
 
-Run the blind census before revealing the plan. Keep the four independent reports and judge. The current review packet assigns three required checks. Each reviewer inspects the image before seeing anyone else's findings.
+Run the blind census before revealing the plan. Keep the four independent reports and judge. The current review packet assigns four required checks. Each reviewer inspects the image before seeing anyone else's findings.
 
 | Report | Required fields | Evidence |
 | --- | --- | --- |
-| Identity | `hair_makeup` and `wardrobe` | Separate objects keyed by every name in `art_cast`. Give each actor a `reference`, `status` and `evidence` in each object. |
+| Identity | `face_likeness`, `hair_makeup` and `wardrobe` | Separate objects keyed by every name in `art_cast`. Give each actor a `reference`, `status` and `evidence` in each object. Compare facial proportions, age and distinguishing facial features directly with the approved portrait. |
 | Director, or staging when there is no Director | `image_deslop` | Give `status`, `evidence`, `edges`, `materials`, `native` and `phone`. Inspect the full image and 400-pixel composite. |
 
-The packet combines the profile roster with comma-separated `appearance_cast` extras in `panels.tsv`. Include unrigged characters such as Tobin. Use two empty objects for an empty cast. Record what hides an obscured feature or why a department has no applicable features on a particular figure. Only pass visible evidence. A missing required view stays pending.
+The packet combines the profile roster with comma-separated `appearance_cast` extras in `panels.tsv`. Include unrigged characters such as Tobin. Use three empty objects for an empty cast. Record what hides an obscured feature or why a department has no applicable features on a particular figure. Only pass visible evidence. A missing required view stays pending.
 
-Use `pass`, `pending`, `uncertain` or `revise`. For every non-pass include `repair`, `preserve` and `retest`. Missing evidence blocks judgment. Pending and uncertain results return to inspection. Revise returns to the artist. The judge cannot dismiss an open department check. Run a fresh round on changed art or references. Reinspect all three areas because a hat repair can alter a hairline or leave a seam.
+Use `pass`, `pending`, `uncertain` or `revise`. For every non-pass include `repair`, `preserve` and `retest`. Missing evidence blocks judgment. Pending and uncertain results return to inspection. Revise returns to the artist. The judge cannot dismiss an open department check. Run a fresh round on changed art or references. Reinspect all four areas because a hat repair can alter a hairline or leave a seam.
 
-For covers, studies and standalone artwork, run `python3 tools/comic.py art IMAGE --prepare REFERENCE ...` from Studio. In the private review file, name the `reviewer`, list the visible `art_cast` and describe `cast_evidence`. Use an empty list with a reason for a cast-free image. Complete all three fields above alongside the existing checks. Run `python3 tools/comic.py art IMAGE` before accepting the file. Preserve previous reports when preparing replacements.
+For covers, studies and standalone artwork, run `python3 tools/comic.py art IMAGE --prepare REFERENCE ...` from Studio. In the private review file, name the `reviewer`, list the visible `art_cast` and describe `cast_evidence`. Use an empty list with a reason for a cast-free image. Complete all four fields above alongside the existing checks. Run `python3 tools/comic.py art IMAGE` before accepting the file. Preserve previous reports when preparing replacements.
 
 ### Image Deslop
 

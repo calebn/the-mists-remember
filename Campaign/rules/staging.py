@@ -1,17 +1,34 @@
 import json
-from .costume import SHIELD_SOURCES, check_cast, check_keepsakes, shield
+from .costume import SHIELD_SOURCES, check_cast, check_keepsakes, held_sunrise, shield
 
 
 NON_BIPEDS = {"VI"}
+HORN_MODEL = "upturn-v2"
+HORN_SOURCES = ("ru_horn_model.py", "Rigid/Ru upturn v2/Fittings.blend")
+
+
+def upturned_horns(cast):
+    if any("horn_model" in pose for who, pose in cast.items() if who != "Ru"):
+        raise ValueError("Only Ru can select a horn model")
+    pose = cast.get("Ru", {})
+    if "horn_model" not in pose:
+        return False
+    if pose["horn_model"] != HORN_MODEL:
+        raise ValueError("Unknown Ru horn model")
+    return True
 
 
 def shot_inputs(key, shot, models_dir, sha):
     cast = shot["cast"]
     inputs = {}
+    if upturned_horns(cast):
+        inputs.update({name: sha(models_dir / name) for name in HORN_SOURCES})
     if cast.get("Regnor", {}).get("shield_model"):
         inputs.update({name: sha(models_dir / name) for name in SHIELD_SOURCES})
     check_cast(shot)
     check_keepsakes(shot)
+    if held_sunrise(shot):
+        inputs["held_sunrise.py"] = sha(models_dir / "held_sunrise.py")
     if "Krustus" in cast:
         hat = cast["Krustus"].get("hat", {})
         if hat.get("socket") not in {"Head", "Hand.L", "Hand.R", "off"}:
@@ -35,6 +52,10 @@ def shot_inputs(key, shot, models_dir, sha):
 
 def render_inputs(shot, models, models_dir, sha, archived, receipt):
     expected = {}
+    if held_sunrise(shot):
+        expected["sunrise_mount"] = models["held_sunrise.py"]
+    if upturned_horns(shot["cast"]):
+        expected["horn_model"] = {name: models[name] for name in HORN_SOURCES}
     if shot["cast"].get("Regnor", {}).get("shield_model"):
         expected["shield_model"] = {name: models[name] for name in SHIELD_SOURCES}
     if set(shot["cast"]) & {"Ru", "Garrik", "Wulfric"} and (

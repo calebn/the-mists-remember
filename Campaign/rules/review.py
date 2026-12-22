@@ -1,4 +1,5 @@
 from math import isfinite
+import appearance
 from .costume import shield
 from .staging import NON_BIPEDS
 
@@ -166,6 +167,14 @@ def art_tasks(frame):
             "Use $hair-makeup and $wardrobe. Record hair_makeup and wardrobe as separate"
             " objects keyed by every name in art_cast ({} for empty cast). Each actor note"
             " needs reference and visible matches or a concrete occlusion reason."
+            " For Wulfric and Krustus include wardrobe fields hat_state (last action or"
+            " default), brim_to_brow and brim_to_ear. Compare pitch and temple clearance"
+            " to the portrait only by default. Carry every scripted adjustment or removal"
+            " until another action changes it. Explain held, absent or obscured landmarks."
+            " For Wulfric include capelet_drape (sheet comparison, overlapping cloth,"
+            " hem and sleeve clearance below the stiff collar) and capelet_phone"
+            " (400 px silhouette across adjacent views). Revise rigid domes or lost"
+            " layers. Describe any occlusion at each size."
             " Pass only the visible scope. Flag any missing required view." + verdict
         ),
         finish: (
@@ -182,11 +191,12 @@ def art_tasks(frame):
 def art_notes(report, profiles):
     if report["role"] == "identity":
         for field in ("hair_makeup", "wardrobe"):
-            cast = report.get(field)
-            if not isinstance(cast, dict) or cast.keys() != set(profiles):
-                raise ValueError(f"{field} requires one review per art_cast member")
-            for actor, note in cast.items():
-                yield f"{field} {actor}", note, ("reference",)
+            for label, note, fields in appearance.notes(report, profiles, field):
+                if label in ("wardrobe Wulfric", "wardrobe Krustus"):
+                    fields += ("hat_state", "brim_to_brow", "brim_to_ear")
+                if label == "wardrobe Wulfric":
+                    fields += ("capelet_drape", "capelet_phone")
+                yield label, note, fields
     elif report["role"] == "staging" and "pose_read" in report:
         for actor, note in report["pose_read"].items():
             yield f"pose {actor}", note, ("landmarks", "contacts", "phone")
@@ -199,34 +209,15 @@ def art_notes(report, profiles):
 
 
 def check_art(report, profiles, check_fields):
-    for label, note, fields in art_notes(report, profiles):
-        if not isinstance(note, dict) or note.get("status") not in (
-            "pass", "uncertain", "pending", "revise"
-        ):
-            raise ValueError(f"{label} needs a review status")
-        check_fields(note, ("evidence", *fields), label)
-        if note["status"] != "pass":
-            check_fields(note, ("repair", "preserve", "retest"), label)
+    appearance.check(art_notes(report, profiles), check_fields)
 
 
 def art_repairs(report, profiles):
-    for label, note, _ in art_notes(report, profiles):
-        if note["status"] != "pass":
-            route = "generate" if note["status"] == "revise" else "inspect"
-            yield route, {
-                "department": label,
-                "evidence": note["evidence"],
-                "repair": note["repair"],
-                "preserve": note["preserve"],
-                "retest": note["retest"],
-            }
+    yield from appearance.repairs(art_notes(report, profiles))
 
 
 def standalone_template():
     return {
-        "art_cast": None,
-        "cast_evidence": "",
-        "reviewer": "",
         "hair_makeup": {},
         "wardrobe": {},
         "image_deslop": dict.fromkeys(
@@ -236,12 +227,7 @@ def standalone_template():
 
 
 def check_standalone(notes, check_fields):
-    cast = notes.get("art_cast")
-    if not isinstance(cast, list) or any(
-        not isinstance(name, str) or not name.strip() for name in cast
-    ) or len(set(cast)) != len(cast):
-        raise ValueError("List each visible character once in art_cast. Use [] for an empty scene.")
-    check_fields(notes, ("reviewer", "cast_evidence"), "Standalone art")
+    cast = notes["art_cast"]
     for role in ("identity", "director"):
         report = dict(notes, role=role)
         check_art(report, cast, check_fields)
