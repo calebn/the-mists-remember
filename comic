@@ -31,4 +31,8 @@ if [ "$expected" != "$actual" ]; then
     echo 'Workflow changed. Save any Studio code edits, then run ./comic setup.' >&2
     exit 1
 fi
+if [ "${1:-}" = packet ]; then
+    shift
+    exec Studio/.lettering/bin/python -B Campaign/shot_packet.py "$@"
+fi
 exec python3 -B Studio/runtime/workspace.py "$@"
