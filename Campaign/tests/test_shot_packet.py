@@ -168,6 +168,11 @@ class ShotPacketTest(unittest.TestCase):
             [Path(p).name for p in packet["references"]][-3:],
             ["arm.png", "lit.png", "shot.png"],
         )
+        self.assertEqual(packet["lit_guide"], str(self.issue / "lit.png"))
+        self.assertEqual(packet["contacts"]["wine"]["contact"], "Glove holds base.")
+        self.assertEqual(
+            packet["contact_references"]["wine"], str(self.issue / "arm.png")
+        )
         self.view["contacts"]["wine"] = "shot.png"
         self.write("view.json", self.view)
         self.assertNotEqual(self.run_cli().returncode, 0)
@@ -203,6 +208,61 @@ class ShotPacketTest(unittest.TestCase):
             subprocess.run(args, capture_output=True, check=False).returncode, 0
         )
         self.assertEqual(path.read_text(), "edited")
+
+    def test_structured_fields_leave_artist_prompt_unchanged(self):
+        self.proof["brief"]["direction"] = {
+            "acting": {"Wulfric": {"expression": "stern"}}
+        }
+        self.ready()
+        self.write(
+            "Studio/Issues/Test/shot.json",
+            {
+                "camera": {"pixels": [640, 320]},
+                "environment": {"light": "soft daylight"},
+                "sunrise_bearer": "Wulfric",
+            },
+        )
+        self.assertEqual(self.run_cli().returncode, 0)
+        prompt = (self.root / "out/prompt.txt").read_text()
+        path = self.root / "out/packet.json"
+        packet = json.loads(path.read_text())
+        self.assertEqual(packet["actors_meta"]["Wulfric"], {"expression": "stern"})
+        self.assertEqual(packet["scene_lighting"], "soft daylight")
+        self.assertNotIn("scene_has_candle", packet)
+        self.assertNotIn("sunrise_bearer", packet)
+        self.view.update(
+            scene_setting="oak hall", scene_lighting="rain", scene_has_candle=False
+        )
+        actor = {
+            "expression": "smile",
+            "hood_state": "lowered",
+            "visible_props": ["wine"],
+        }
+        self.view["actors"]["Wulfric"].update(actor)
+        self.write("view.json", self.view)
+        self.assertEqual(self.run_cli().returncode, 0)
+        packet = json.loads(path.read_text())
+        self.assertEqual(packet["scene_setting"], "oak hall")
+        self.assertEqual(packet["scene_lighting"], "rain")
+        self.assertIs(packet["scene_has_candle"], False)
+        self.assertEqual(packet["actors_meta"]["Wulfric"], actor)
+        self.assertEqual((self.root / "out/prompt.txt").read_text(), prompt)
+
+    def test_invalid_renderer_metadata(self):
+        for fields in (
+            {"hood_state": "up"},
+            {"expression": True},
+            {"visible_props": "cup"},
+            {"visible_props": ["cup", " cup"]},
+        ):
+            with self.subTest(fields=fields):
+                view = json.loads(json.dumps(self.view))
+                view["actors"]["Wulfric"].update(fields)
+                self.write("view.json", view)
+                self.assertNotEqual(self.run_cli().returncode, 0)
+        self.view["scene_has_candle"] = 1
+        self.write("view.json", self.view)
+        self.assertNotEqual(self.run_cli().returncode, 0)
 
     def test_invalid_view_fails_without_output(self):
         for change in (

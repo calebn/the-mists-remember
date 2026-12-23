@@ -68,6 +68,41 @@ def draft(panel, proof, identity):
     }
 
 
+def scene_metadata(view, shot):
+    result = {}
+    if "scene_setting" in view:
+        result["scene_setting"] = text(view["scene_setting"], "scene_setting")
+    light = view.get("scene_lighting", shot.get("environment", {}).get("light"))
+    if "scene_lighting" in view or isinstance(light, str) and light.strip():
+        result["scene_lighting"] = text(light, "scene_lighting")
+    if "scene_has_candle" in view:
+        if not isinstance(view["scene_has_candle"], bool):
+            raise TypeError("scene_has_candle must be a boolean")
+        result["scene_has_candle"] = view["scene_has_candle"]
+    return result
+
+
+def actor_metadata(name, actor, direction):
+    result = {}
+    if "hood_state" in actor:
+        if actor["hood_state"] not in ("none", "lowered", "raised"):
+            raise ValueError(f"Invalid hood_state for {name}")
+        result["hood_state"] = actor["hood_state"]
+    acting = direction.get("acting", {}).get(name, {})
+    expression = actor.get("expression", acting.get("expression"))
+    if "expression" in actor or isinstance(expression, str) and expression.strip():
+        result["expression"] = text(expression, f"{name} expression")
+    if "visible_props" in actor:
+        props = actor["visible_props"]
+        if not isinstance(props, list):
+            raise TypeError(f"{name} visible_props must be a list")
+        keys = [text(key, f"{name} prop") for key in props]
+        if len(set(keys)) != len(keys):
+            raise ValueError(f"Duplicate visible prop for {name}")
+        result["visible_props"] = keys
+    return result
+
+
 def build(panel, view_path, proof, guides, pose_override=None):
     production_path = ROOT / "Campaign/production.json"
     identity_path = ROOT / "Campaign/Identity.json"
@@ -194,6 +229,7 @@ def build(panel, view_path, proof, guides, pose_override=None):
         roles.append(
             f"Reference {', '.join(role_numbers)}: {name} identity and appearance."
         )
+    contact_refs = {}
     for key, ref in view.get("contacts", {}).items():
         item = proof["handling"]["items"][key]
         if ref not in item["view"].replace(" and ", "; ").split(
@@ -201,11 +237,14 @@ def build(panel, view_path, proof, guides, pose_override=None):
         ) or not ref.endswith(".png"):
             raise ValueError(f"Unreviewed contact view for {key}")
         references.append(local(edition, ref))
+        contact_refs[key] = str(references[-1])
         roles.append(
             f"Reference {len(references)}: {key} contact only. {item['contact']}"
         )
+    lit = None
     if guides.get("lit"):
         references.append(local(edition, guides["lit"]))
+        lit = str(references[-1])
         roles.append(f"Reference {len(references)}: light and shadow only.")
     references.append(image)
     roles.append(
@@ -247,8 +286,16 @@ def build(panel, view_path, proof, guides, pose_override=None):
         *roles,
     ]
     prompt = "\n".join(sections) + "\n"
+    scene = scene_metadata(view, shot)
+    metadata = {
+        name: actor_metadata(name, actors[name], brief["direction"]) for name in names
+    }
+    scoped = [prompt, *scene.values()]
+    for actor in metadata.values():
+        scoped.extend([actor.get("expression", ""), *actor.get("visible_props", [])])
+    drawing_text = "\n".join(value for value in scoped if isinstance(value, str))
     for name in identity.keys() - set(names):
-        if re.search(rf"\b{re.escape(name)}\b", prompt, re.IGNORECASE):
+        if re.search(rf"\b{re.escape(name)}\b", drawing_text, re.IGNORECASE):
             raise ValueError(f"Prompt names off-camera character {name}")
     evidence = [
         production_path,
@@ -266,6 +313,16 @@ def build(panel, view_path, proof, guides, pose_override=None):
     hashes = {str(p.resolve()): digest(p) for p in evidence}
     packet = {
         "panel": panel,
+        **scene,
+        "actors_meta": metadata,
+        "contacts": proof.get("handling", {}).get("items", {}),
+        "contact_references": contact_refs,
+        "lit_guide": lit,
+        "camera_reference": str(image),
+        "pose_brief": str(pose_path) if pose_path else None,
+        "pose_axes": {name: data["axes"] for name, data in pose["actors"].items()}
+        if pose
+        else {},
         "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
         "direction": brief["direction"],
         "take": brief["take"],
