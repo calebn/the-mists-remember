@@ -75,6 +75,34 @@ The [Studio submodule](https://github.com/calebn/comic-workflow) records the cod
 
 To update an existing production checkout, save the current workspace first. Pull the campaign's changes and rerun `./comic setup`. If the doctor reports a mismatch, keep the edited workspace and compare it with a fresh checkout. Never use a forced clean in Studio. It contains ignored working files. Use an independent backup for raw sessions, private inputs outside the three asset directories, and any unfinished local changes.
 
+### Prepare a shot packet
+
+Run these commands from the campaign root in a hydrated checkout. For a staged panel, set `panel` to its ID and `work` to a new private directory. The first command runs the active edition's readiness checks and writes a starter file. It preserves an existing draft.
+
+```sh
+./comic packet "$panel" --draft --out "$work"
+```
+
+Edit `$work/view.json` against the cleared camera and [pose brief](Issue%20guide.md#at-the-board-and-again-on-the-ink). Keep the panel and render digest. Condense the take to one visible action, specify the style and describe each actor's visible appearance. Include anatomical sides, occlusion and contacts where they matter. Remove names of offscreen speakers and owners.
+
+For each actor, list visible trait keys from [Identity.json](Campaign/Identity.json) in `traits`. Keep the portrait first in `references` and choose the registered studies needed for this angle. The prompt uses your appearance wording. The packet keeps the selected trait values and full guides for review. For a contact detail, add a top-level `contacts` object mapping the item key to an exact PNG path from its reviewed handling views.
+
+```sh
+./comic packet "$panel" --view "$work/view.json" --pose "$work/pose.json" --out "$work"
+```
+
+Omit `--pose` if the matching `.pose.json` sits beside the indexed shot. The command rechecks readiness and verifies the pose against the Blender file. After a successful run, use `prompt.txt` and attach the images in `packet.json`'s `references` order. Rebuild after any input changes. Keep the packet private because it records local paths and review evidence. The command stops before image generation.
+
+#### Local rendering inputs
+
+Add optional scene fields to the view. Use `scene_setting` and `scene_lighting` for short descriptions and `scene_has_candle` for a JSON boolean. Each actor can provide `hood_state` (`none`, `lowered` or `raised`), `expression` and `visible_props` (distinct prop keys). An empty list means the shot shows none. Omit unknown fields. The lighting and expression default to the shot light and the Director's acting cue when present.
+
+The packet exposes the scene fields at the top level and the actor fields under `actors_meta`. Use `selected_traits` for the visible identity checks. Review omissions against the camera. The complete `contacts` record includes hidden and offscreen items. Only `contact_references` lists the selected detail images. The packet identifies the approved `camera_reference`, optional `lit_guide` and `pose_brief`, and separate `pose_axes` for the head, chest and hips.
+
+Keep `prompt.txt` for the image-reference workflow. A local renderer must validate the metadata against its own prompt rules and match the shot to its projected masks and camera. These fields alone do not establish a new rig's clearance.
+
+For an MPFB scene without shot notes, append `--actors` and the visible rig names to the pose brief command. Use the actor name with or without the `MPFB_` prefix. Check the result against the camera before accepting a migrated pose. A new Blender file still needs its own staging review.
+
 ### Verify the campaign
 
 [Direction](Campaign/Direction.md) records the approved visuals, prop checks, scene examples and delivery conventions. [Style](Campaign/style.json) sets credits, lettering, palette and the existing reader route. [Production settings](Campaign/production.json) identify the cast model, example and archived editions. Keep new editions outside the archive list.
