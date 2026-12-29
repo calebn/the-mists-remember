@@ -53,6 +53,7 @@
 !/Campaign/style.json
 !/Campaign/hat_sheet.py
 !/Campaign/pose_brief.py
+!/Campaign/shot_packet.py
 !/Campaign/rules/
 !/Campaign/rules/*.py
 !/Campaign/tests/
