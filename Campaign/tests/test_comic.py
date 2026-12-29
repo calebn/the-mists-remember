@@ -21,6 +21,7 @@ from scene_review import (
     verify_shot,
 )
 from test_script_review import approved_fixture
+from test_page_design import design_fixture
 
 DEMO = ROOT / "Examples/Gate"
 
@@ -109,6 +110,7 @@ class SceneTest(unittest.TestCase):
             issue = Path(folder) / "gate"
             shutil.copytree(DEMO, issue)
             approved_fixture(issue)
+            design_fixture(issue)
             scene = issue / "Scenes/gate-rat"
             plan_path = scene / "plan.json"
             plan_data = load(plan_path)
@@ -215,6 +217,7 @@ class SceneTest(unittest.TestCase):
             shutil.copytree(DEMO, root / "gate")
             d = root / "gate"
             approved_fixture(d)
+            design_fixture(d)
             scene = d / "Scenes/gate-rat/plan.json"
             data = load(scene)
             data["references"] = ["panels.tsv"]

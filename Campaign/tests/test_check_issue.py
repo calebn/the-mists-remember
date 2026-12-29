@@ -14,6 +14,7 @@ from PIL import Image
 from scene_review import ART, BOARD, create, fingerprint, gather, index, sha
 from test_panel_review import verdict, write_reports
 from test_script_review import approved_fixture
+from test_page_design import design_fixture
 
 
 class IssueTest(unittest.TestCase):
@@ -29,6 +30,7 @@ class IssueTest(unittest.TestCase):
         Image.new("RGB", (1280, 500)).save(self.issue / "Pages/01.png")
 
         self.index.write_text(self.header + self.row)
+        design_fixture(self.issue)
         self.scene = self.issue / "Scenes/arrival"
         self.ref = self.issue / "street.png"
         Image.new("RGB", (1280, 500)).save(self.ref)

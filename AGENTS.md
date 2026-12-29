@@ -14,6 +14,8 @@ Before presenting each script revision, have the Director of Photography run the
 
 ## Comic production
 
+For Issue 3 and every later issue, use the updated Studio pin in a separate checkout from the Issue 2 relayout. Keep that relayout on its existing checkout and pin. After exact script approval and before camera commitments or blocking, require [page and sequence design](Issue%20guide.md#page-composition). Carry the selected frames and reader intent through direction, photography, ink and proof.
+
 During source review, log every new NPC, character and creature, including unnamed figures and mobs, in the [private cast register](Templates/Story.md#new-cast). After script approval, require a [full 3D model and perspective studies](Issue%20guide.md#new-cast) for each before blocking. Verify existing assets before reuse. Recheck new forms and distinct variants.
 
 For new and returning cast, follow the [model and pose checks](Issue%20guide.md#model-and-pose-checks) after script approval and again in the shot camera. Keep the [private model and pose record](Templates/Story.md#model-and-pose-record) with the issue. Carry unresolved angles and contacts into direction and review. Hold affected ink until the exact pose clears.

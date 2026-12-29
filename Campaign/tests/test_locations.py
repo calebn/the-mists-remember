@@ -12,6 +12,7 @@ from positions import changes
 from scene_review import ROOT, board, index, load, ready, sha
 from script_review import decide, present
 from test_script_review import STORY, approved_fixture
+from test_page_design import design_fixture
 
 LOFT = ROOT / "Examples/Hayloft"
 
@@ -130,6 +131,7 @@ class LocationTests(unittest.TestCase):
             issue = Path(tmp) / "issue"
             shutil.copytree(ROOT / "Examples/Gate", issue)
             approved_fixture(issue)
+            design_fixture(issue)
             folder = issue / "Scenes/gate-rat"
             plan = load(folder / "plan.json")
             plan["references"] = ["panels.tsv"]
@@ -146,6 +148,7 @@ class LocationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "approval"):
                 ready(issue, rows)
             decide(issue, "approve", present(issue)[0], "Approve this script")
+            design_fixture(issue)
             with self.assertRaisesRegex(ValueError, "changed"):
                 ready(issue, rows)
             receipt = issue / "Blocking/S01-115.render.json"
