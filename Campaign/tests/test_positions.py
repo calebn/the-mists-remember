@@ -8,6 +8,7 @@ from pose_review import bipeds
 from positions import changes, require_models
 from scene_review import ROOT, board, create, index, load, ready, stage
 from test_script_review import approved_fixture
+from test_page_design import design_fixture
 
 
 class PositionsTest(unittest.TestCase):
@@ -117,6 +118,7 @@ class PositionsTest(unittest.TestCase):
                     issue / "Scenes" / name / "plan.json",
                     dict(plan, references=["panels.tsv"], panels=[beat]),
                 )
+            design_fixture(issue)
             board(issue, "launch")
             path = issue / "Scenes/launch/review.json"
             receipt = load(path)
@@ -157,8 +159,9 @@ class PositionsTest(unittest.TestCase):
             issue = Path(temp)
             approved_fixture(issue)
             (issue / "panels.tsv").write_text(
-                "panel_id\tshot_file\tidentity_cast\nS02-001\t\tRu\n"
+                "panel_id\tpage\tpanel\tshot_file\tidentity_cast\nS02-001\t1\t1\t\tRu\n"
             )
+            design_fixture(issue)
             create(issue / "Scenes/arrival/plan.json", {"panels": [{"id": "S02-001"}]})
             with self.assertRaisesRegex(ValueError, "Ru.*3D"):
                 stage(issue, "arrival", "unused")

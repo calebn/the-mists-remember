@@ -10,6 +10,7 @@ import panel_review as rounds
 from scene_review import ROOT, direct, gather, index, load
 from test_panel_review import mock_ink
 from test_script_review import approved_fixture
+from test_page_design import design_fixture
 
 
 class CallbackTest(unittest.TestCase):
@@ -29,6 +30,8 @@ class CallbackTest(unittest.TestCase):
         path = self.issue / "panels.tsv"
         header, first, last = path.read_text().splitlines()
         earlier = first.replace("S01-115", self.ref).replace("\t3\t4\t", "\t1\t1\t")
+        first = first.replace("\t3\t4\t", "\t2\t1\t")
+        last = last.replace("\t3\t5\t", "\t2\t2\t")
         path.write_text(f"{header}\n{earlier}\n{first}\n{last}\n")
         for ext in ("png", "json"):
             shutil.copyfile(
@@ -36,10 +39,11 @@ class CallbackTest(unittest.TestCase):
                 self.issue / f"Blocking/{self.ref}.{ext}",
             )
         (self.issue / "Pages").mkdir()
-        for page in ("01", "03"):
+        for page in ("01", "02"):
             (self.issue / f"Pages/{page}.png").write_bytes(b"proof")
         self.prompt = "Does the charm stay on the same side of the hat?"
         self.link({self.ref: self.prompt})
+        design_fixture(self.issue)
 
     def link(self, links):
         self.target["callbacks"] = links
@@ -70,8 +74,12 @@ class CallbackTest(unittest.TestCase):
         self.assertNotEqual(before, gather(self.issue, self.folder, rows)[1])
 
     def test_referenced_insert_needs_a_rough_even_in_a_different_scene(self):
+        index_path = self.issue / "panels.tsv"
+        index_path.write_text(
+            index_path.read_text().replace("Blocking/S01-001.json", "", 1)
+        )
+        design_fixture(self.issue)
         rows = index(self.issue)
-        rows[self.ref]["shot_file"] = ""
         with self.assertRaisesRegex(ValueError, "earlier insert"):
             gather(self.issue, self.folder, rows, moves={})
         insert = self.issue / "Scenes/earlier/plan.json"
@@ -109,7 +117,7 @@ class CallbackTest(unittest.TestCase):
         self.assertIn("400px", html)
         self.assertIn(f"Panels/{self.key}/clean.png", html.split("<details>")[0])
         self.assertNotIn(self.prompt, html.split("<details>")[0])
-        self.assertEqual(html.count('src="../../../Pages/03.png"'), 1)
+        self.assertEqual(html.count('src="../../../Pages/02.png"'), 1)
         self.assertIn('src="../../../Pages/01.png"', html)
         self.assertIn(self.prompt, html)
 

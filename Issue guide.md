@@ -5,6 +5,10 @@
 
 ## Page composition
 
+Apply this pass from Issue 3 onward. Finish the existing Issue 2 relayout with its original Studio pin. Do not update its checkout or reopen its approvals for this change.
+
+After exact script approval, require [page and sequence design](Studio/Skills/campaign-comic/references/page-design.md) before camera choices or blocking. The designer, Director and DP test important beats with at least two thumbnails that reserve space for lettering and fresh blind reads of the page and one-panel order. Choose by the intended inference or emotion. Keep a grid when it reads best.
+
 Use the [shared page layout review](Studio/Skills/campaign-comic/references/proof.md#review-the-page-layout) before inking and after lettering. Give a page-specific story reason for deliberate empty space and for unconventional arrangements. Check the unlettered page, the lettered page and the isolated frames. After a crop, count every scripted object again and trace the speakers in reading order. A balloon crossing a gutter must preserve the timing of each adjacent panel. Keep the source artwork intact.
 
 ## Story pass
@@ -117,6 +121,8 @@ The Director of Photography checks the reading draft before each presentation. D
 Before drawing, present the complete reading draft to the group for approval. Repeat the read-through after revisions. Keep source notes and recordings in the private working copy.
 
 ### After script approval
+
+Complete [page composition](#page-composition) and run `./comic run design "$ed"` before scene planning. Reopen changed framing, sources, turns or layout through the affected proof checks.
 
 Clear the [new cast register](#new-cast) and the [model and pose checks](#model-and-pose-checks) for the required actions before blocking. Carry the approved model versions and matching views into the Director’s brief, photography guides, ink comparison and final continuity check.
 

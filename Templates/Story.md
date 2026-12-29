@@ -164,3 +164,7 @@ Place page breaks where the next image answers, complicates or deliberately susp
 | | | | |
 
 Record the unresolved questions and pass the final scene, stakes and last visible image to the next issue. Carry forward any relationship change or recurring joke worth remembering, with its source. When the scene transitions read clearly, present the complete draft for approval. Pause for discussion and revisions. Start production only after explicit approval of the current version. Repeat the read-through after lettering.
+
+## Page design
+
+After approval, keep the [sequence decisions](../Studio/Skills/campaign-comic/references/page-design.md) in the edition’s private `Page design.json`. Check the selected frames with the Director and DP before blocking. Reuse the same record at ink and proof.

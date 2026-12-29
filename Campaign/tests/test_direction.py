@@ -21,6 +21,7 @@ from scene_review import (
 )
 from test_panel_review import mock_ink
 from test_script_review import approved_fixture
+from test_page_design import design_fixture
 
 
 class DirectionTest(unittest.TestCase):
@@ -31,6 +32,7 @@ class DirectionTest(unittest.TestCase):
         self.issue = Path(work.name) / "study"
         shutil.copytree(ROOT / "Examples/Gate", self.issue)
         approved_fixture(self.issue)
+        design_fixture(self.issue)
         self.path = self.issue / "Scenes/gate-rat/plan.json"
         self.data = load(self.path)
         self.data["references"] = ["panels.tsv"]
@@ -84,9 +86,10 @@ class DirectionTest(unittest.TestCase):
 
     def test_direct_before_creating_shot_files(self):
         (self.issue / "panels.tsv").write_text(
-            "panel_id\tscene_or_line\tcontinuity\tshot_file\tidentity_cast\n"
-            "S02-001\tA knock.\tHold.\tBlocking/future.json\tKrustus,Aethelgard\n"
+            "panel_id\tpage\tpanel\tscene_or_line\tcontinuity\tshot_file\tidentity_cast\n"
+            "S02-001\t1\t1\tA knock.\tHold.\tBlocking/future.json\tKrustus,Aethelgard\n"
         )
+        design_fixture(self.issue)
         path = plan(self.issue, "knock", ["S02-001"])
         draft = load(path)
         self.assertEqual(
